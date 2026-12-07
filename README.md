@@ -13,12 +13,7 @@
 </p>
 
 <p align="center">
-  Word-by-word synced lyrics and an ambient lock screen for Windows.
-</p>
-
-<p align="center">
-  <em>"No word sung early. No word sung late."</em><br />
-  The Liner Notes
+  Word-by-word synced lyrics and an ambient lock screen for Windows. 27 lyric styles, reads Spotify, Apple Music and browser players. Rust (Tauri) + React.
 </p>
 
 <p align="center">
