@@ -466,7 +466,7 @@ pub async fn fetch_synced_lyrics(
     let cleaned = clean_track_title(title);
     let client = match reqwest::Client::builder()
         .timeout(Duration::from_secs(7))
-        .user_agent("Liner/2.0 (https://github.com/local/liner)")
+        .user_agent("Liner/2.0 (https://github.com/beamhackco/Liner)")
         .build()
     {
         Ok(c) => c,

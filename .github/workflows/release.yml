@@ -1,0 +1,92 @@
+# Builds the Windows installer on a GitHub-hosted runner, signs it through SignPath once the
+# SignPath settings exist, and drafts a GitHub release for version tags (v2.0.1, ...).
+#
+# Run it by hand from the Actions tab (builds and keeps the installer as a workflow artifact),
+# or push a tag:  git tag v2.0.1 && git push origin v2.0.1
+#
+# Signing is switched on by these repository settings (Settings > Secrets and variables > Actions):
+#   secret    SIGNPATH_API_TOKEN
+#   variables SIGNPATH_ORGANIZATION_ID, SIGNPATH_PROJECT_SLUG, SIGNPATH_SIGNING_POLICY_SLUG
+# Without them the workflow still builds, and the installer stays unsigned.
+
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write # drafting the release
+  actions: read # SignPath reads the uploaded artifact
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      - name: Install packages
+        run: npm ci
+
+      - name: Test
+        run: cargo test --manifest-path src-tauri/Cargo.toml
+
+      - name: Build installer
+        run: npx tauri build
+
+      - name: Upload unsigned installer
+        id: upload-unsigned
+        uses: actions/upload-artifact@v4
+        with:
+          name: liner-installer-unsigned
+          path: src-tauri/target/release/bundle/nsis/*-setup.exe
+          if-no-files-found: error
+
+      - name: Sign with SignPath
+        if: ${{ vars.SIGNPATH_ORGANIZATION_ID != '' }}
+        uses: signpath/github-action-submit-signing-request@v3
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG }}
+          signing-policy-slug: ${{ vars.SIGNPATH_SIGNING_POLICY_SLUG }}
+          github-artifact-id: ${{ steps.upload-unsigned.outputs.artifact-id }}
+          wait-for-completion: true
+          output-artifact-directory: signed
+
+      - name: Upload signed installer
+        if: ${{ vars.SIGNPATH_ORGANIZATION_ID != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: liner-installer-signed
+          path: signed/*-setup.exe
+          if-no-files-found: error
+
+      - name: Draft GitHub release
+        if: ${{ startsWith(github.ref, 'refs/tags/v') }}
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SIGNED: ${{ vars.SIGNPATH_ORGANIZATION_ID != '' }}
+        run: |
+          if [ "$SIGNED" = "true" ]; then
+            files=(signed/*-setup.exe)
+            note="Signed through SignPath (free code signing provided by SignPath.io, certificate by SignPath Foundation)."
+          else
+            files=(src-tauri/target/release/bundle/nsis/*-setup.exe)
+            note="This installer is not code-signed yet, so Windows SmartScreen may warn: choose More info, then Run anyway."
+          fi
+          gh release create "$GITHUB_REF_NAME" "${files[@]}" \
+            --draft --title "Liner $GITHUB_REF_NAME" --generate-notes --notes "$note"

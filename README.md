@@ -9,6 +9,7 @@
   <img src="https://img.shields.io/badge/tauri-2-1f9d55?labelColor=0d1117" alt="Tauri 2" />
   <img src="https://img.shields.io/badge/windows-10%20%7C%2011-1f9d55?labelColor=0d1117" alt="Windows 10 and 11" />
   <img src="https://img.shields.io/badge/lyric%20styles-27-1f9d55?labelColor=0d1117" alt="27 lyric styles" />
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-1f9d55?labelColor=0d1117" alt="MIT licence" /></a>
   <a href="https://github.com/beamhackco/Liner/stargazers"><img src="https://img.shields.io/github/stars/beamhackco/Liner?style=flat&label=stars&color=1f9d55&labelColor=0d1117" alt="GitHub stars" /></a>
 </p>
 
@@ -17,7 +18,7 @@
 </p>
 
 <p align="center">
-  <b>Quick start:</b> <a href="#run">Run</a> · <b>Decisions:</b> <a href="DECISIONS.md">DECISIONS.md</a>
+  <b>Quick start:</b> <a href="#run">Run</a> · <b>Decisions:</b> <a href="DECISIONS.md">DECISIONS.md</a> · <b>Code signing:</b> <a href="CODE_SIGNING_POLICY.md">policy</a>
 </p>
 
 <p align="center">
@@ -84,3 +85,27 @@ Settings live in `%APPDATA%\Liner\settings.json`, the same file the Electron ver
 cd src-tauri
 cargo test
 ```
+
+## Releasing
+
+Push a version tag and the [Release workflow](.github/workflows/release.yml) builds the installer on GitHub, tests it, and drafts a release with it attached:
+
+```powershell
+git tag v2.0.1
+git push origin v2.0.1
+```
+
+The installer is signed through SignPath once the project is approved (see the [code signing policy](CODE_SIGNING_POLICY.md)). To switch signing on, add these under **Settings → Secrets and variables → Actions**:
+
+| Kind | Name |
+| --- | --- |
+| Secret | `SIGNPATH_API_TOKEN` |
+| Variable | `SIGNPATH_ORGANIZATION_ID` |
+| Variable | `SIGNPATH_PROJECT_SLUG` |
+| Variable | `SIGNPATH_SIGNING_POLICY_SLUG` |
+
+In SignPath, the project's artifact configuration should be a ZIP that contains the installer, since that's how GitHub stores workflow artifacts: `<zip-file>` holding `<pe-file path="*-setup.exe">`.
+
+## Licence
+
+Liner is released under the [MIT licence](LICENSE). It bundles the LINE Seed Sans TH font (SIL Open Font License 1.1) and Lucide icon shapes (ISC); see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

@@ -2,6 +2,7 @@
   "name": "liner",
   "private": true,
   "version": "2.0.0",
+  "license": "MIT",
   "description": "Liner — word-by-word synced lyrics and ambient lock screen for Windows (Rust + Tauri)",
   "type": "module",
   "scripts": {
