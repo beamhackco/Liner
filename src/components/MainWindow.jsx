@@ -54,6 +54,8 @@ const STYLE_INDEX = STYLE_FAMILIES.map((family) => ({
 
 const FAMILY_BY_ID = Object.fromEntries(STYLE_FAMILIES.map((f) => [f.id, f]));
 
+const DEFAULT_STYLE_ID = 'flow';
+
 /* A style matches the find box on its name, its family, or words in its description. */
 function styleMatches(style, query) {
   const q = query.trim().toLowerCase();
@@ -97,8 +99,40 @@ export default function MainWindow({
   };
   const updateAmbientLight = (patch) => onUpdateSettings({ ambientLight: patch });
   const [openPanel, setOpenPanel] = useState(null); // 'size' | 'font' | 'lockscreen' | 'aesthetics' | 'player' | null
-  const [previewStyleId, setPreviewStyleId] = useState(settings.selectedStyle || 'visual');
-  const [indexHidden, setIndexHidden] = useState(false);
+  // The stage always shows the style in use. Kept locally too so a click shows at once, before
+  // the round trip to the Rust side comes back, and follows changes made from the tray.
+  const [shownStyleId, setShownStyleId] = useState(settings.selectedStyle || DEFAULT_STYLE_ID);
+  // The same, but current even between renders (two clicks inside one frame see each other).
+  const shownStyleRef = useRef(shownStyleId);
+  // The style asked for last, until Rust confirms it. Older replies that arrive in the meantime
+  // are ignored, so quick clicks never bounce the stage back to an earlier choice.
+  const awaitedStyleId = useRef(null);
+  // The style used before the last change, for "Back to …".
+  const [previousStyleId, setPreviousStyleId] = useState(null);
+  useEffect(() => {
+    const saved = settings.selectedStyle;
+    if (!saved) return;
+    if (awaitedStyleId.current && saved !== awaitedStyleId.current) return;
+    awaitedStyleId.current = null;
+    shownStyleRef.current = saved;
+    setShownStyleId(saved);
+  }, [settings.selectedStyle]);
+
+  // The style list can fold away to give the stage room; saved with the other settings.
+  const stylesHidden = Boolean(settings.stylesHidden);
+  const hideStylesRef = useRef(null);
+  const showStylesRef = useRef(null);
+  const focusAfterToggle = useRef(false);
+  const setStylesHidden = (hidden) => {
+    focusAfterToggle.current = true;
+    onUpdateSettings({ stylesHidden: hidden });
+  };
+  // The button that was pressed disappears, so hand keyboard focus to the one that replaces it.
+  useEffect(() => {
+    if (!focusAfterToggle.current) return;
+    focusAfterToggle.current = false;
+    (stylesHidden ? showStylesRef : hideStylesRef).current?.focus();
+  }, [stylesHidden]);
   const [query, setQuery] = useState('');
   const [hoverId, setHoverId] = useState(null);
   const findRef = useRef(null);
@@ -111,33 +145,37 @@ export default function MainWindow({
     [coverDye, activePalette.highlight]
   );
 
-  const currentIdx = Math.max(
-    0,
-    STYLES.findIndex((s) => s.id === previewStyleId)
-  );
-  const currentStyle = STYLES[currentIdx] || STYLES[0];
-  const isSelected = settings.selectedStyle === currentStyle.id;
+  const currentStyle =
+    STYLES.find((s) => s.id === shownStyleId) || STYLES.find((s) => s.id === DEFAULT_STYLE_ID) || STYLES[0];
+  const currentIdx = STYLES.indexOf(currentStyle);
+  const previousStyle = previousStyleId && previousStyleId !== currentStyle.id
+    ? STYLES.find((s) => s.id === previousStyleId) || null
+    : null;
   const isPinned = (settings.pinnedStyles || []).includes(currentStyle.id);
 
   const togglePanel = (name) => setOpenPanel((prev) => (prev === name ? null : name));
 
   const matching = useMemo(() => STYLES.filter((s) => styleMatches(s, query)), [query]);
-  const selectedStyle = STYLES.find((s) => s.id === settings.selectedStyle) || null;
 
-  // Browsing steps through the styles the find box shows (all of them when it's empty).
-  const stepPreview = (delta) => {
-    const list = matching.length ? matching : STYLES;
-    const at = list.findIndex((s) => s.id === previewStyleId);
-    const nextIdx = at < 0 ? (delta > 0 ? 0 : list.length - 1) : (at + delta + list.length) % list.length;
-    setPreviewStyleId(list[nextIdx].id);
+  // One click uses a style: it goes on the stage and on the lock screen together.
+  const handleSelectStyle = (styleId) => {
+    const from = shownStyleRef.current;
+    if (styleId === from) return;
+    shownStyleRef.current = styleId;
+    setPreviousStyleId(from);
+    setShownStyleId(styleId);
+    awaitedStyleId.current = styleId;
+    Promise.resolve(onUpdateSettings({ selectedStyle: styleId })).finally(() => {
+      if (awaitedStyleId.current === styleId) awaitedStyleId.current = null;
+    });
   };
 
-  // Clicking a name auditions it on the stage; using it is a separate, deliberate step.
-  const handlePreviewStyle = (styleId) => setPreviewStyleId(styleId);
-
-  const handleSelectStyle = (styleId) => {
-    setPreviewStyleId(styleId);
-    onUpdateSettings({ selectedStyle: styleId });
+  // The arrows step through the styles the find box shows (all of them when it's empty).
+  const stepStyle = (delta) => {
+    const list = matching.length ? matching : STYLES;
+    const at = list.findIndex((s) => s.id === shownStyleRef.current);
+    const nextIdx = at < 0 ? (delta > 0 ? 0 : list.length - 1) : (at + delta + list.length) % list.length;
+    handleSelectStyle(list[nextIdx].id);
   };
 
   const handleTogglePin = (styleId) => {
@@ -148,9 +186,9 @@ export default function MainWindow({
     onUpdateSettings({ pinnedStyles: next });
   };
 
-  // Keyboard: arrows browse, Enter uses, / or Ctrl+F finds, Esc clears the find box.
+  // Keyboard: arrows change the style, / or Ctrl+F finds, Esc clears the find box.
   const keyState = useRef({});
-  keyState.current = { stepPreview, openPanel, previewStyleId, isSelected, indexHidden, select: handleSelectStyle };
+  keyState.current = { stepStyle, openPanel, stylesHidden };
   useEffect(() => {
     const onKey = (e) => {
       const k = keyState.current;
@@ -166,15 +204,13 @@ export default function MainWindow({
         return;
       }
       if (typing || k.openPanel) return;
-      if ((e.key === '/' || (e.key.toLowerCase() === 'f' && (e.ctrlKey || e.metaKey))) && !k.indexHidden) {
+      if ((e.key === '/' || (e.key.toLowerCase() === 'f' && (e.ctrlKey || e.metaKey))) && !k.stylesHidden) {
         e.preventDefault();
         findRef.current && findRef.current.focus();
       } else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
         if (tag === 'BUTTON' && e.target.closest('.credits')) return;
         e.preventDefault();
-        k.stepPreview(e.key === 'ArrowRight' ? 1 : -1);
-      } else if (e.key === 'Enter' && tag !== 'BUTTON' && !k.isSelected) {
-        k.select(k.previewStyleId);
+        k.stepStyle(e.key === 'ArrowRight' ? 1 : -1);
       }
     };
     window.addEventListener('keydown', onKey);
@@ -911,7 +947,7 @@ export default function MainWindow({
         </div>
       </main>
 
-      {/* The label's title: the style being previewed */}
+      {/* The label's title: the style in use */}
       <section className="now-showing">
         <div className="style-heading">
           <h1 key={currentStyle.id} className="style-name">
@@ -921,38 +957,29 @@ export default function MainWindow({
         </div>
 
         <div className="transport">
-          <button className="icon-btn" onClick={() => stepPreview(-1)} aria-label="Previous style" title="Previous style (Left arrow)">
+          <button className="icon-btn" onClick={() => stepStyle(-1)} aria-label="Previous style" title="Previous style (Left arrow)">
             <Icon name="chevronLeft" size={18} />
           </button>
           <span className="counter tnum" aria-label={`Style ${currentIdx + 1} of ${STYLES.length}`}>
             <strong>{currentIdx + 1}</strong> of {STYLES.length}
           </span>
-          <button className="icon-btn" onClick={() => stepPreview(1)} aria-label="Next style" title="Next style (Right arrow)">
+          <button className="icon-btn" onClick={() => stepStyle(1)} aria-label="Next style" title="Next style (Right arrow)">
             <Icon name="chevronRight" size={18} />
           </button>
 
           <span className="transport-gap" />
 
-          {!isSelected && selectedStyle && (
+          {previousStyle && (
             <button
               className="nav-btn back-btn"
-              onClick={() => setPreviewStyleId(selectedStyle.id)}
-              title={`Back to ${selectedStyle.name}, the style you're using`}
-              aria-label={`Back to ${selectedStyle.name}`}
+              onClick={() => handleSelectStyle(previousStyle.id)}
+              title={`Go back to ${previousStyle.name}, the style you used before`}
+              aria-label={`Back to ${previousStyle.name}`}
             >
               <Icon name="undo" />
-              <span className="squeeze-label">Back to {selectedStyle.name}</span>
+              <span className="squeeze-label">Back to {previousStyle.name}</span>
             </button>
           )}
-          <button
-            className="icon-btn"
-            aria-pressed={!indexHidden}
-            onClick={() => setIndexHidden((v) => !v)}
-            title={indexHidden ? 'Show all styles' : 'Hide the style list'}
-            aria-label={indexHidden ? 'Show all styles' : 'Hide the style list'}
-          >
-            <Icon name="list" />
-          </button>
           <button
             className="nav-btn"
             aria-pressed={isPinned}
@@ -963,22 +990,29 @@ export default function MainWindow({
             <Icon name="pin" />
             <span className="squeeze-label">{isPinned ? 'In tray' : 'Pin to tray'}</span>
           </button>
-          {isSelected ? (
-            <span className="btn-outline is-large is-static">
-              <Icon name="check" />
-              In use
-            </span>
-          ) : (
-            <button className="btn-solid" onClick={() => handleSelectStyle(currentStyle.id)} title="Use this style (Enter)">
-              Use this style
-            </button>
-          )}
         </div>
       </section>
 
-      {/* Every style, set like the credits on a record label. Click to audition, use to apply. */}
-      {!indexHidden && (
-        <nav className="credits" aria-label="All lyric styles">
+      {/* Folded away: one clear bar brings every style back */}
+      {stylesHidden && (
+        <div className="credits-folded">
+          <button
+            ref={showStylesRef}
+            className="btn-outline styles-toggle is-show"
+            onClick={() => setStylesHidden(false)}
+            aria-expanded="false"
+            aria-controls="style-list"
+          >
+            <Icon name="chevronUp" />
+            Show styles
+            <span className="styles-toggle-count tnum">{STYLES.length}</span>
+          </button>
+        </div>
+      )}
+
+      {/* Every style, set like the credits on a record label. One click uses it. */}
+      {!stylesHidden && (
+        <nav id="style-list" className="credits" aria-label="All lyric styles">
           <div className="credits-head">
             <label className="find-field">
               <Icon name="search" size={15} />
@@ -997,8 +1031,21 @@ export default function MainWindow({
                 </button>
               )}
             </label>
-            <span className="find-count" aria-live="polite">
-              {query ? (matching.length ? `${matching.length} of ${STYLES.length}` : 'No match') : `${STYLES.length} styles`}
+            <span className="credits-head-end">
+              <span className="find-count" aria-live="polite">
+                {query ? (matching.length ? `${matching.length} of ${STYLES.length}` : 'No match') : `${STYLES.length} styles`}
+              </span>
+              <button
+                ref={hideStylesRef}
+                className="btn-outline styles-toggle"
+                onClick={() => setStylesHidden(true)}
+                aria-expanded="true"
+                aria-controls="style-list"
+                title="Fold the style list away to make the stage bigger"
+              >
+                <Icon name="chevronDown" />
+                Hide styles
+              </button>
             </span>
           </div>
           <div className="credits-grid">
@@ -1007,18 +1054,16 @@ export default function MainWindow({
               <span className="credit-family">{family.label}</span>
               <div className="credit-styles">
                 {styles.map((s) => {
-                  const inUse = settings.selectedStyle === s.id;
-                  const previewing = previewStyleId === s.id;
+                  const inUse = shownStyleId === s.id;
                   const pinned = (settings.pinnedStyles || []).includes(s.id);
                   const dim = Boolean(query) && !styleMatches(s, query);
                   return (
                     <button
                       key={s.id}
-                      className={`credit-link ${previewing ? 'is-previewing' : ''} ${inUse ? 'is-in-use' : ''} ${dim ? 'is-dim' : ''}`}
-                      aria-current={previewing ? 'true' : undefined}
-                      aria-label={`${s.name}${inUse ? ', in use' : ''}${pinned ? ', in tray' : ''}`}
-                      onClick={() => handlePreviewStyle(s.id)}
-                      onDoubleClick={() => handleSelectStyle(s.id)}
+                      className={`credit-link ${inUse ? 'is-in-use' : ''} ${dim ? 'is-dim' : ''}`}
+                      aria-current={inUse ? 'true' : undefined}
+                      aria-label={`${s.name}${pinned ? ', in tray' : ''}`}
+                      onClick={() => handleSelectStyle(s.id)}
                       onMouseEnter={() => setHoverId(s.id)}
                       onMouseLeave={() => setHoverId((h) => (h === s.id ? null : h))}
                       onFocus={() => setHoverId(s.id)}
@@ -1044,12 +1089,11 @@ export default function MainWindow({
               ) : query && !matching.length ? (
                 <span>Nothing matches “{query}”. Try a look, like comic, phone, film or space.</span>
               ) : (
-                <span>Click a name to try it on the stage. Double-click to use it right away.</span>
+                <span>Click a style to use it. It changes on the stage and on your lock screen.</span>
               )}
             </p>
             <span className="liner-keys" aria-hidden="true">
-              <span><kbd>←</kbd><kbd>→</kbd> browse</span>
-              <span><kbd>Enter</kbd> use</span>
+              <span><kbd>←</kbd><kbd>→</kbd> change style</span>
               <span><kbd>/</kbd> find</span>
             </span>
           </div>

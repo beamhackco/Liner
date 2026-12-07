@@ -62,8 +62,8 @@ pub fn default_ambient_light() -> Value {
 
 pub fn defaults() -> Value {
     json!({
-        "selectedStyle": "visual",
-        "pinnedStyles": ["visual", "native-messages", "codestyle", "constellation"],
+        "selectedStyle": "flow",
+        "pinnedStyles": ["flow", "visual", "native-messages", "codestyle", "constellation"],
         "fontScale": 100,
         "fontFamily": "Segoe UI Variable",
         "showWhileUnlocked": false,
@@ -76,6 +76,8 @@ pub fn defaults() -> Value {
         "matchAlbumCover": false,
         "colors": green_colors(),
         "demoMode": false,
+        // The main window's style list, folded away to give the stage room.
+        "stylesHidden": false,
         "themeEmoji": {},
         "ambientLight": default_ambient_light()
     })
@@ -206,6 +208,14 @@ mod tests {
     }
 
     #[test]
+    fn fresh_install_starts_on_flow() {
+        let s = load(Path::new("this/settings/file/does/not/exist.json"));
+        assert_eq!(s["selectedStyle"], "flow");
+        assert_eq!(s["pinnedStyles"][0], "flow");
+        assert_eq!(s["stylesHidden"], false);
+    }
+
+    #[test]
     fn old_settings_start_green_and_drop_unknown_styles() {
         let dir = std::env::temp_dir().join(format!("liner-test-{}", std::process::id()));
         std::fs::create_dir_all(&dir).expect("temp dir");
@@ -216,7 +226,7 @@ mod tests {
         )
         .expect("write");
         let s = load(&file);
-        assert_eq!(s["selectedStyle"], "visual");
+        assert_eq!(s["selectedStyle"], "flow");
         assert_eq!(s["pinnedStyles"], json!(["visual"]));
         assert_eq!(s["windowTheme"], "green");
         assert_eq!(s["matchAlbumCover"], false);

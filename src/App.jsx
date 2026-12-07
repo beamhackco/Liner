@@ -7,8 +7,8 @@ import { windowMode } from './bridge';
 
 const FALLBACK_STATE = {
   settings: {
-    selectedStyle: 'visual',
-    pinnedStyles: ['visual', 'native-messages', 'codestyle', 'constellation'],
+    selectedStyle: 'flow',
+    pinnedStyles: ['flow', 'visual', 'native-messages', 'codestyle', 'constellation'],
     fontScale: 100,
     fontFamily: 'Segoe UI Variable',
     showWhileUnlocked: false,
@@ -24,6 +24,7 @@ const FALLBACK_STATE = {
       secondaryText: '#8fb89a',
     },
     demoMode: false,
+    stylesHidden: false,
     themeEmoji: {},
     ambientLight: {
       enabled: false,

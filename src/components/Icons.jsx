@@ -36,18 +36,9 @@ const PATHS = {
   chevronLeft: <path d="m15 18-6-6 6-6" />,
   chevronRight: <path d="m9 18 6-6-6-6" />,
   chevronDown: <path d="m6 9 6 6 6-6" />,
+  chevronUp: <path d="m18 15-6-6-6 6" />,
   check: <path d="M20 6 9 17l-5-5" />,
   circle: <circle cx="12" cy="12" r="8" />,
-  list: (
-    <>
-      <path d="M3 6h.01" />
-      <path d="M3 12h.01" />
-      <path d="M3 18h.01" />
-      <path d="M8 6h13" />
-      <path d="M8 12h13" />
-      <path d="M8 18h13" />
-    </>
-  ),
   loader: <path d="M21 12a9 9 0 1 1-6.219-8.56" />,
   lock: (
     <>
