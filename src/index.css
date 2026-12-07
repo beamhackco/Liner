@@ -1,0 +1,4607 @@
+/* ===== LINE SEED SANS TH (Thai-only automatic override + Full family) ===== */
+@font-face {
+  font-family: "LINE Seed Sans TH Only";
+  src: url("./assets/fonts/line-seed-sans-th/LINESeedSansTH_W_Th.woff2") format("woff2");
+  font-weight: 100 300;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0E00-0E7F;
+}
+@font-face {
+  font-family: "LINE Seed Sans TH Only";
+  src: url("./assets/fonts/line-seed-sans-th/LINESeedSansTH_W_Rg.woff2") format("woff2");
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0E00-0E7F;
+}
+@font-face {
+  font-family: "LINE Seed Sans TH Only";
+  src: url("./assets/fonts/line-seed-sans-th/LINESeedSansTH_W_Bd.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0E00-0E7F;
+}
+@font-face {
+  font-family: "LINE Seed Sans TH Only";
+  src: url("./assets/fonts/line-seed-sans-th/LINESeedSansTH_W_XBd.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0E00-0E7F;
+}
+@font-face {
+  font-family: "LINE Seed Sans TH Only";
+  src: url("./assets/fonts/line-seed-sans-th/LINESeedSansTH_W_He.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0E00-0E7F;
+}
+
+@font-face {
+  font-family: "LINE Seed Sans TH";
+  src: url("./assets/fonts/line-seed-sans-th/LINESeedSansTH_W_Th.woff2") format("woff2");
+  font-weight: 100 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "LINE Seed Sans TH";
+  src: url("./assets/fonts/line-seed-sans-th/LINESeedSansTH_W_Rg.woff2") format("woff2");
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "LINE Seed Sans TH";
+  src: url("./assets/fonts/line-seed-sans-th/LINESeedSansTH_W_Bd.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "LINE Seed Sans TH";
+  src: url("./assets/fonts/line-seed-sans-th/LINESeedSansTH_W_XBd.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "LINE Seed Sans TH";
+  src: url("./assets/fonts/line-seed-sans-th/LINESeedSansTH_W_He.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ===== RECORD LABEL CHROME =====
+ * Two-colour print: a field (Liner green, or dyed from the album cover) + one light ink.
+ * Registered so the whole window can re-dye with a single crossfade per song.
+ */
+@property --field { syntax: '<color>'; inherits: true; initial-value: #0b2a1a; }
+@property --field-deep { syntax: '<color>'; inherits: true; initial-value: #07190f; }
+@property --inset { syntax: '<color>'; inherits: true; initial-value: #0a2617; }
+@property --ink { syntax: '<color>'; inherits: true; initial-value: #eaf6e5; }
+@property --ink-2 { syntax: '<color>'; inherits: true; initial-value: #9dbca2; }
+@property --rule { syntax: '<color>'; inherits: true; initial-value: #3b5a47; }
+@property --on-ink { syntax: '<color>'; inherits: true; initial-value: #0b2a1a; }
+
+:root {
+  color-scheme: dark;
+
+  --font-ui: "LINE Seed Sans TH Only", "Bahnschrift", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 140ms;
+  --dur-menu: 180ms;
+  --dur-dye: 700ms;
+
+  --accent: #44ff83;
+
+  /* Neutral aliases still read by the lyric stage (it always sits on the dark inset) */
+  --text-main: #eef0f5;
+  --text-muted: #8a90a0;
+}
+
+* {
+  box-sizing: border-box;
+  user-select: none;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: var(--font-ui);
+  background: #07140d;
+  color: #eaf6e5;
+}
+
+html.is-overlay-window,
+html.is-overlay-window body,
+html.is-overlay-window #root {
+  background: transparent !important;
+}
+
+button {
+  font-family: inherit;
+}
+
+.icon {
+  display: block;
+  flex-shrink: 0;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ===== SHELL ===== */
+.app-shell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  background: var(--field);
+  color: var(--ink);
+  transition-property: --field, --field-deep, --inset, --ink, --ink-2, --rule, --on-ink;
+  transition-duration: var(--dur-dye);
+  transition-timing-function: var(--ease);
+}
+
+/* Liner green: a faint charge of green light from the top corner, like a storm glow on the print */
+.app-shell.theme-green {
+  background:
+    radial-gradient(ellipse 60% 45% at 88% -6%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%),
+    radial-gradient(ellipse 45% 35% at -4% 104%, color-mix(in srgb, var(--accent) 7%, transparent), transparent 70%),
+    var(--field);
+}
+
+.app-shell :focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* ===== TOP BAR ===== */
+.topbar {
+  position: relative;
+  z-index: 30;
+  height: 56px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 8px 0 24px;
+  -webkit-app-region: drag;
+}
+
+.topbar button,
+.topbar input,
+.popover-panel {
+  -webkit-app-region: no-drag;
+}
+
+.topbar-left,
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+/* The menus keep their width; the song title on the right gives way and truncates */
+.topbar-left {
+  flex-shrink: 0;
+}
+.topbar-right {
+  flex: 1 1 auto;
+  justify-content: flex-end;
+}
+.topbar-right .now-playing {
+  min-width: 0;
+  flex: 0 1 auto;
+}
+
+/* The mark: a record label with its spindle hole */
+.brand-mark {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-right: 20px;
+}
+/* The Liner mark: a record over a line of lyrics, printed in the ink */
+.brand-logo {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  color: var(--ink);
+}
+.brand-logo-line {
+  fill: var(--accent);
+}
+.theme-green .brand-logo-line {
+  filter: drop-shadow(0 0 3px color-mix(in srgb, var(--accent) 70%, transparent));
+}
+/* The window-color switch in Colors */
+.seg {
+  display: flex;
+  gap: 2px;
+  flex-shrink: 0;
+}
+.brand-name {
+  font-size: 17px;
+  font-weight: 700;
+  font-stretch: 87.5%;
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+
+.top-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.nav-anchor {
+  position: relative;
+}
+
+/* Text button: printed ink, underline when open or on */
+.nav-btn {
+  appearance: none;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    color var(--dur-fast) var(--ease),
+    background-color var(--dur-fast) var(--ease),
+    box-shadow var(--dur-fast) var(--ease),
+    transform var(--dur-fast) var(--ease);
+}
+.nav-btn:hover {
+  color: var(--ink);
+}
+.nav-btn.is-open,
+.nav-btn[aria-pressed="true"] {
+  color: var(--ink);
+  box-shadow: inset 0 -2px 0 var(--ink);
+  border-radius: 0;
+}
+
+.btn-outline,
+.btn-solid {
+  appearance: none;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    color var(--dur-fast) var(--ease),
+    background-color var(--dur-fast) var(--ease),
+    border-color var(--dur-fast) var(--ease),
+    transform var(--dur-fast) var(--ease);
+}
+.btn-outline {
+  border: 1.5px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+}
+.btn-outline:hover {
+  background: var(--ink);
+  color: var(--on-ink);
+}
+.btn-outline.is-static,
+.btn-outline.is-static:hover {
+  background: transparent;
+  color: var(--ink);
+  cursor: default;
+}
+.btn-solid {
+  height: 36px;
+  padding: 0 20px;
+  border: 1.5px solid var(--ink);
+  background: var(--ink);
+  color: var(--on-ink);
+  font-weight: 600;
+}
+.btn-solid:hover {
+  background: #ffffff;
+  border-color: #ffffff;
+}
+.btn-outline.is-large {
+  height: 36px;
+  padding: 0 16px;
+}
+
+.icon-btn {
+  appearance: none;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+}
+.icon-btn:hover {
+  color: var(--ink);
+  background: color-mix(in srgb, var(--rule) 45%, transparent);
+}
+.icon-btn[aria-pressed="false"] {
+  color: var(--ink-2);
+}
+.icon-btn[aria-pressed="true"] {
+  color: var(--ink);
+}
+
+.now-playing {
+  max-width: 280px;
+  margin-right: 12px;
+  font-size: 13px;
+  color: var(--ink-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Two-colour status: filled = synced, half = connected, ring = none */
+.status-mark {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: inset 0 0 0 1.5px var(--ink);
+}
+.status-mark.is-synced {
+  background: var(--ink);
+}
+.status-mark.is-connected {
+  background: linear-gradient(90deg, var(--ink) 50%, transparent 50%);
+}
+
+.win-controls {
+  display: flex;
+  align-items: center;
+  margin-left: 8px;
+}
+.win-btn {
+  width: 44px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+.win-btn:hover {
+  background: color-mix(in srgb, var(--rule) 45%, transparent);
+  color: var(--ink);
+}
+.win-btn.win-close:hover {
+  background: #c42b1c;
+  color: #ffffff;
+}
+
+/* ===== POPOVERS ===== */
+.popover-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 40;
+  width: 320px;
+  padding: 16px;
+  border-radius: 10px;
+  border: 1px solid var(--rule);
+  background: var(--field-deep);
+  color: var(--ink);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+  cursor: default;
+  animation: popoverIn var(--dur-menu) var(--ease) both;
+}
+.popover-panel.align-right {
+  left: auto;
+  right: 0;
+}
+.popover-lockscreen,
+.popover-player {
+  width: 344px;
+}
+@keyframes popoverIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -4px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.panel-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.panel-row-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.panel-title {
+  font-size: 18px;
+  font-weight: 600;
+  font-stretch: 87.5%;
+  line-height: 24px;
+}
+.panel-subtitle {
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.panel-value {
+  font-size: 14px;
+}
+
+.size-slider-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.size-slider-row input[type="range"] {
+  flex: 1;
+  accent-color: var(--ink);
+}
+.size-a-sm {
+  font-size: 12px;
+  color: var(--ink-2);
+}
+.size-a-lg {
+  font-size: 21px;
+  color: var(--ink-2);
+}
+
+.font-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.font-item {
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 15px;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+.font-item:hover {
+  background: color-mix(in srgb, var(--rule) 45%, transparent);
+}
+.font-item.is-active {
+  background: var(--ink);
+  color: var(--on-ink);
+}
+
+.toggle-row {
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+}
+.toggle-row.compact {
+  min-height: 36px;
+}
+.toggle-row input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  flex-shrink: 0;
+  accent-color: var(--ink);
+  cursor: pointer;
+}
+.toggle-label {
+  font-size: 14px;
+  line-height: 20px;
+}
+.toggle-sub {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--ink-2);
+}
+.text-link {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 12px;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.text-link:hover {
+  color: var(--ink);
+}
+
+.panel-divider {
+  height: 1px;
+  background: var(--rule);
+}
+
+.display-list,
+.color-wells {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.color-row {
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+}
+.color-row input[type="color"] {
+  width: 32px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.panel-note {
+  margin: 0;
+  font-size: 12px;
+  line-height: 20px;
+  color: var(--ink-2);
+}
+
+kbd {
+  display: inline-block;
+  min-width: 20px;
+  padding: 0 4px;
+  border: 1px solid var(--rule);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 16px;
+  text-align: center;
+}
+
+.status-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+.diag-checklist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 20px;
+}
+.diag-checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.diag-checklist li .icon {
+  margin-top: 2px;
+  color: var(--ink-2);
+}
+.diag-checklist li.ok .icon {
+  color: var(--ink);
+}
+
+.nudge-block {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.nudge-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.nudge-btn {
+  width: 40px;
+  height: 32px;
+  border-radius: 6px;
+  border: 1px solid var(--rule);
+  background: transparent;
+  color: var(--ink);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+}
+.nudge-btn:hover {
+  background: color-mix(in srgb, var(--rule) 45%, transparent);
+}
+.nudge-readout {
+  min-width: 48px;
+  text-align: center;
+  font-size: 14px;
+}
+
+/* ===== STAGE: the record seen through the sleeve cutout ===== */
+.preview-section {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  padding: 0 24px;
+}
+.preview-stage-card {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--inset);
+  box-shadow:
+    inset 0 0 0 1px rgba(0, 0, 0, 0.3),
+    inset 0 16px 40px rgba(0, 0, 0, 0.45);
+}
+.preview-album-blur {
+  position: absolute;
+  inset: -16px;
+  background-size: cover;
+  background-position: center;
+  filter: blur(16px) saturate(1.1);
+  opacity: 0.4;
+  pointer-events: none;
+}
+.preview-stage-inner {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 48px;
+}
+
+/* ===== NOW SHOWING: the style name as the label's title ===== */
+.now-showing {
+  flex-shrink: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 24px;
+  padding: 20px 24px 16px;
+}
+.style-heading {
+  min-width: 0;
+}
+.style-name {
+  margin: 0;
+  font-size: 60px;
+  font-weight: 600;
+  font-stretch: 75%;
+  letter-spacing: -0.01em;
+  line-height: 0.95;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  animation: nameIn 360ms var(--ease) both;
+}
+/* Responds to choosing a style: the name presses in from full width to condensed */
+@keyframes nameIn {
+  from {
+    opacity: 0;
+    font-stretch: 100%;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    font-stretch: 75%;
+    transform: translate3d(0, 0, 0);
+  }
+}
+.style-desc {
+  margin: 8px 0 0;
+  max-width: 68ch;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--ink-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.transport {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding-bottom: 2px;
+}
+.counter {
+  min-width: 64px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.counter strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+.transport-gap {
+  width: 12px;
+}
+
+/* ===== CREDITS INDEX: every style, set like a label's credits ===== */
+.credits {
+  flex-shrink: 0;
+  padding: 0 24px 20px;
+}
+/* Two columns read in catalogue order (down, then across); rows share heights so rules line up */
+.credits-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(4, auto);
+  grid-auto-flow: column;
+  column-gap: 24px;
+  border-bottom: 1px solid var(--rule);
+}
+.credit-row {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+  align-items: baseline;
+  gap: 12px;
+  padding: 4px 0;
+  border-top: 1px solid var(--rule);
+}
+.credit-family {
+  font-size: 13px;
+  line-height: 28px;
+  color: var(--ink-2);
+}
+.credit-styles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 4px;
+}
+.credit-link {
+  appearance: none;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 6px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease),
+    color var(--dur-fast) var(--ease),
+    box-shadow var(--dur-fast) var(--ease),
+    transform var(--dur-fast) var(--ease);
+}
+.credit-link:hover {
+  background: color-mix(in srgb, var(--rule) 45%, transparent);
+}
+.credit-link:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}
+/* The style on the stage right now: inverted, like a selection */
+.credit-link.is-previewing {
+  background: var(--ink);
+  color: var(--on-ink);
+}
+/* Names the find box doesn't match stay in place, just quiet */
+.credit-link.is-dim {
+  opacity: 0.32;
+}
+.credit-link.is-dim:hover,
+.credit-link.is-dim:focus-visible {
+  opacity: 0.7;
+}
+.credit-link .icon {
+  opacity: 0.75;
+}
+/* The style in use: a small record on the turntable (the brand disc), turning */
+.on-deck {
+  width: 11px;
+  height: 11px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: conic-gradient(currentColor 0 290deg, color-mix(in srgb, currentColor 35%, transparent) 290deg 360deg);
+  -webkit-mask: radial-gradient(circle, transparent 0 1.7px, #000 2.1px);
+  mask: radial-gradient(circle, transparent 0 1.7px, #000 2.1px);
+  animation: onDeckSpin 2.4s linear infinite;
+}
+@keyframes onDeckSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Find box: a plain underline, like everything else in the window */
+.credits-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 6px;
+}
+.find-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: min(300px, 50%);
+  height: 32px;
+  color: var(--ink-2);
+  border-bottom: 1.5px solid var(--rule);
+  transition: border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+  cursor: text;
+}
+.find-field:focus-within {
+  color: var(--ink);
+  border-bottom-color: var(--ink);
+}
+.find-field input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  user-select: text;
+}
+.find-field input:focus,
+.find-field input:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+/* The whole field shows keyboard focus through its underline */
+.find-field:focus-within {
+  border-bottom-width: 2px;
+}
+.find-field input::placeholder {
+  color: var(--ink-2);
+}
+.find-clear {
+  appearance: none;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+.find-clear:hover,
+.find-clear:focus-visible {
+  color: var(--ink);
+  background: color-mix(in srgb, var(--rule) 45%, transparent);
+  outline: none;
+}
+.find-count {
+  font-size: 13px;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Liner note: what the hovered (or shown) style does, in one line */
+.liner {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  padding-top: 10px;
+}
+.liner-note {
+  min-width: 0;
+  margin: 0;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--ink-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.liner-note strong {
+  margin-right: 10px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.liner-keys {
+  display: flex;
+  gap: 16px;
+  flex-shrink: 0;
+  font-size: 12px;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.liner-keys kbd {
+  margin-right: 3px;
+}
+@media (max-width: 860px) {
+  .liner-keys {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .on-deck {
+    animation: none;
+  }
+}
+
+/* Short windows: give the stage the room */
+@media (max-height: 720px) {
+  .style-name {
+    font-size: 44px;
+  }
+  .now-showing {
+    padding: 12px 24px 12px;
+  }
+  .credit-row {
+    padding: 2px 0;
+  }
+}
+
+/* ===== LYRIC STAGE ENGINE (13 STYLES) ===== */
+.lyric-stage {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.lyric-stage-scaler {
+  transform: scale(var(--lyric-scale, 1)) translateZ(0);
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+.lyric-stage-scaler.is-crisp-native {
+  transform: none;
+  will-change: auto;
+  backface-visibility: visible;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.lyric-stage-empty {
+  flex-direction: column;
+  gap: 12px;
+}
+.empty-pulse-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  opacity: 0.8;
+}
+.empty-text {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.word-inline-icon {
+  display: inline-block;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+
+/* 1. SHIP */
+.stage-ship {
+  perspective: 950px;
+  padding: 20px;
+}
+.ship-wall {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px 18px;
+  max-width: 720px;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.ship-word {
+  font-size: 40px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  transition: color 0.2s ease;
+}
+
+/* 2 & 4. FISHEYE (Continuous optical lens glide) */
+.stage-fisheye {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 260px;
+}
+.fisheye-lens-continuous {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.fisheye-abs-row {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 56px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  transition: color 0.18s ease;
+}
+
+/* 3. VISUAL (Continuous vertical glide + spring pill) */
+.stage-visual-continuous {
+  position: relative;
+  width: 100%;
+  height: 260px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.visual-abs-row {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  white-space: nowrap;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+.visual-word {
+  font-size: 42px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  padding: 5px 16px;
+  border-radius: 14px;
+  transition: background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+.visual-word-pill {
+  font-size: 48px;
+}
+
+/* Shared smooth spring animations for cards & lines (pixel-sharp settle) */
+.anim-card-spring {
+  animation: cardSpringIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+.anim-slide-fade {
+  animation: slideFadeIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+@keyframes cardSpringIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes slideFadeIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 0.38;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* 5 & 6. CODESTYLE */
+.stage-codestyle {
+  width: 100%;
+  max-width: 680px;
+  font-family: "LINE Seed Sans TH Only", "Cascadia Code", "Consolas", monospace !important;
+}
+.code-editor-frame {
+  background: rgba(9, 13, 22, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  padding: 16px 20px 22px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+.code-header {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 14px;
+}
+.code-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+.code-dot.red {
+  background: #ef4444;
+}
+.code-dot.amber {
+  background: #f59e0b;
+}
+.code-dot.green {
+  background: #22c55e;
+}
+.code-filename {
+  margin-left: 8px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.code-line {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 20px;
+  line-height: 1.55;
+}
+.code-line.is-dim {
+  opacity: 0.38;
+  font-size: 15px;
+  margin-bottom: 6px;
+}
+.code-ln {
+  color: #475569;
+  font-size: 13px;
+  margin-right: 4px;
+}
+.code-comment {
+  color: #64748b;
+}
+.code-punct {
+  color: #94a3b8;
+}
+.code-tokens {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.code-word {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 600;
+}
+.code-cursor {
+  display: inline-block;
+  width: 10px;
+  height: 22px;
+  background: #ef4444;
+  border-radius: 2px;
+  animation: blinkCursor 0.8s steps(2, start) infinite;
+}
+@keyframes blinkCursor {
+  to {
+    opacity: 0;
+  }
+}
+
+/* 7, 8, 9. SVG SCENES (Branches, Web, Constellation) */
+.stage-svg-scene {
+  width: 100%;
+  max-width: 780px;
+}
+.scene-svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* 10. NATIVE MESSAGES (Fixed native phone colors) */
+.stage-native-phone {
+  width: 100%;
+  max-width: 440px;
+  background: #000000;
+  border: 1px solid #27272a;
+  border-radius: 26px;
+  padding: 16px 18px 20px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+  color: #ffffff;
+}
+.phone-topbar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #1f1f23;
+  margin-bottom: 14px;
+}
+.phone-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #2c2c2e;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 14px;
+}
+.phone-contact {
+  font-size: 12px;
+  color: #a1a1aa;
+}
+.messages-thread {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.msg-bubble {
+  max-width: 86%;
+  padding: 10px 14px;
+  border-radius: 18px;
+  font-size: 16px;
+  line-height: 1.35;
+}
+.msg-out {
+  align-self: flex-end;
+  background: #0a84ff;
+  color: #ffffff;
+  border-bottom-right-radius: 6px;
+}
+.msg-in {
+  align-self: flex-start;
+  background: #262629;
+  color: #ffffff;
+  border-bottom-left-radius: 6px;
+}
+.msg-bubble.is-past {
+  opacity: 0.58;
+  font-size: 14px;
+}
+.msg-word {
+  transition: opacity 0.26s cubic-bezier(0.22, 1, 0.36, 1), color 0.26s ease;
+}
+.msg-word.is-lit {
+  opacity: 1;
+  font-weight: 600;
+}
+.msg-word.is-dim {
+  opacity: 0.32;
+}
+
+/* 11. NATIVE MONEY */
+.native-money {
+  background: #111114;
+}
+.wallet-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.wallet-label {
+  font-size: 12px;
+  color: #a1a1aa;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.wallet-balance {
+  font-size: 22px;
+  font-weight: 700;
+  color: #30d158;
+}
+.wallet-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.wallet-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 12px;
+  border-radius: 14px;
+  background: #1c1c1e;
+}
+.wallet-row.is-past {
+  opacity: 0.52;
+}
+.wallet-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: #30d158;
+  color: #052e16;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.wallet-body {
+  flex: 1;
+  min-width: 0;
+}
+.wallet-title {
+  font-size: 14px;
+  color: #ffffff;
+}
+.wallet-sub {
+  font-size: 11px;
+  color: #8e8e93;
+  margin-top: 2px;
+}
+.wallet-amount {
+  font-weight: 700;
+  font-size: 14px;
+  color: #30d158;
+}
+
+/* 12. NATIVE MAP */
+.stage-native-map {
+  width: 100%;
+  max-width: 480px;
+  background: #141923;
+  border: 1px solid #2b3545;
+  border-radius: 24px;
+  padding: 14px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+}
+.map-canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.map-card {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: #1c222e;
+}
+.map-spot {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #0a84ff;
+  margin-bottom: 4px;
+}
+.map-lyric {
+  font-size: 17px;
+  color: #ffffff;
+}
+
+/* 13. NATIVE NOTIFICATIONS (Crisp, non-blurred native text) */
+.stage-native-notifs {
+  width: 100%;
+  max-width: 460px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.notif-card {
+  background: rgba(28, 28, 32, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 18px;
+  padding: 13px 16px;
+  color: #ffffff;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+}
+.notif-card.is-stacked {
+  opacity: 0.62;
+  margin: 0 8px;
+}
+.notif-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 5px;
+  font-size: 12px;
+  color: #a1a1aa;
+}
+.notif-app-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: #0a84ff;
+}
+.notif-app {
+  font-weight: 600;
+  color: #f4f4f5;
+}
+.notif-time {
+  margin-left: auto;
+}
+.notif-body {
+  font-size: 16.5px;
+  line-height: 1.38;
+}
+
+/* ===== 14-20. SCI-FI & HUD STYLES ===== */
+
+/* 14. TARGET LOCK HUD */
+.stage-fui-target {
+  position: relative;
+  width: 100%;
+  max-width: 620px;
+  height: 290px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+.fui-reticle-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.fui-telemetry-top {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-family: "Cascadia Code", "Consolas", monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  opacity: 0.85;
+}
+.fui-lock-box {
+  position: relative;
+  z-index: 2;
+  padding: 14px 32px;
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  background: rgba(6, 12, 22, 0.72);
+  border-radius: 6px;
+  will-change: transform;
+}
+.fui-corner {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  border-style: solid;
+  border-width: 0;
+}
+.fui-corner.tl { top: -2px; left: -2px; border-top-width: 2.5px; border-left-width: 2.5px; }
+.fui-corner.tr { top: -2px; right: -2px; border-top-width: 2.5px; border-right-width: 2.5px; }
+.fui-corner.bl { bottom: -2px; left: -2px; border-bottom-width: 2.5px; border-left-width: 2.5px; }
+.fui-corner.br { bottom: -2px; right: -2px; border-bottom-width: 2.5px; border-right-width: 2.5px; }
+.fui-active-word {
+  font-size: 46px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.fui-context-strip {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  font-family: "Cascadia Code", "Consolas", monospace;
+  font-size: 13px;
+  letter-spacing: 0.05em;
+}
+
+/* 16. HOLOGRAM */
+.stage-hologram {
+  perspective: 900px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 680px;
+}
+.holo-plane {
+  position: relative;
+  width: 100%;
+  padding: 28px 32px 18px;
+  border-radius: 16px;
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  background: repeating-linear-gradient(
+      180deg,
+      rgba(56, 189, 248, 0.06) 0px,
+      rgba(56, 189, 248, 0.06) 2px,
+      rgba(6, 14, 26, 0.72) 2px,
+      rgba(6, 14, 26, 0.72) 5px
+    );
+  overflow: hidden;
+  will-change: transform;
+}
+.holo-scanbar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 36px;
+  pointer-events: none;
+}
+.holo-words {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px 16px;
+}
+.holo-word {
+  font-size: 36px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  display: inline-block;
+  will-change: transform, opacity;
+}
+.holo-meta {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  margin-top: 18px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: "Cascadia Code", "Consolas", monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+}
+.holo-emitter-cone {
+  width: 62%;
+  height: 32px;
+  clip-path: polygon(0% 0%, 100% 0%, 66% 100%, 34% 100%);
+  margin-top: 2px;
+}
+.holo-emitter-base {
+  width: 110px;
+  height: 4px;
+  border-radius: 999px;
+  opacity: 0.85;
+}
+
+/* 17. CYBER DECIPHER */
+.stage-cipher {
+  width: 100%;
+  max-width: 700px;
+  padding: 20px 24px;
+  border-radius: 16px;
+  background: rgba(7, 11, 18, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  font-family: "LINE Seed Sans TH Only", "Cascadia Code", "Consolas", monospace !important;
+}
+.cipher-bar-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  margin-bottom: 8px;
+}
+.cipher-progress-track {
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  margin-bottom: 18px;
+}
+.cipher-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+}
+.cipher-words {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 12px;
+}
+.cipher-token {
+  font-size: 28px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  letter-spacing: 0.02em;
+}
+
+/* 18. OSCILLOSCOPE */
+.stage-oscilloscope {
+  position: relative;
+  width: 100%;
+  max-width: 740px;
+  border-radius: 18px;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  background: radial-gradient(circle at center, rgba(8, 20, 28, 0.85), rgba(4, 8, 14, 0.94));
+  padding: 14px 18px 20px;
+  overflow: hidden;
+}
+.osc-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.osc-words {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 14px;
+  margin-top: -10px;
+  position: relative;
+  z-index: 2;
+}
+.osc-word {
+  font-family: "LINE Seed Sans TH Only", "Cascadia Code", "Consolas", monospace;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  display: inline-block;
+  will-change: transform;
+}
+
+/* 19. ORBITAL RING */
+.stage-orbital {
+  position: relative;
+  width: 100%;
+  max-width: 680px;
+  height: 250px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.orbital-ring-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.orbital-field {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.orbital-word {
+  position: absolute;
+  font-size: 38px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+/* 20. WARP TUNNEL */
+.stage-warp {
+  position: relative;
+  width: 100%;
+  max-width: 720px;
+  height: 280px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.warp-stars-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.warp-word-layer {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.warp-word {
+  position: absolute;
+  font-size: 54px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+/* ===== 21-27. ART & ANALOG STYLES ===== */
+
+/* 21. SPLIT-FLAP */
+.stage-splitflap {
+  width: 100%;
+  max-width: 720px;
+  padding: 20px 24px;
+  border-radius: 16px;
+  background: #0d1016;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.65);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+.flap-board-header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  font-family: "Cascadia Code", "Consolas", monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: #94a3b8;
+}
+.flap-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  perspective: 500px;
+}
+.flap-tile {
+  position: relative;
+  width: 44px;
+  height: 62px;
+  border-radius: 7px;
+  background: linear-gradient(180deg, #1b202b 0%, #141821 49%, #0e1219 51%, #161b25 100%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 6px 14px rgba(0, 0, 0, 0.55);
+  display: grid;
+  place-items: center;
+  font-family: "Cascadia Code", "Consolas", monospace;
+  font-size: 32px;
+  font-weight: 800;
+  will-change: transform;
+}
+.flap-seam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 2px;
+  background: rgba(0, 0, 0, 0.72);
+  pointer-events: none;
+}
+.flap-subline {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  font-size: 13.5px;
+  letter-spacing: 0.04em;
+}
+
+/* 22. VINYL GROOVE */
+.stage-vinyl {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  width: fit-content;
+  max-width: 720px;
+  margin: 0 auto;
+}
+.vinyl-disc-wrap {
+  width: 220px;
+  height: 220px;
+  flex-shrink: 0;
+}
+.vinyl-svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.65));
+}
+.vinyl-lyric-col {
+  width: 240px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+}
+.vinyl-meta {
+  font-family: "Cascadia Code", "Consolas", monospace;
+  font-size: 11.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-align: center;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.vinyl-stack {
+  position: relative;
+  width: 100%;
+  height: 185px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.vinyl-word-row {
+  position: absolute;
+  font-size: 40px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+  text-align: center;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+/* 24. PRISM */
+.stage-prism {
+  position: relative;
+  width: 100%;
+  max-width: 740px;
+  height: 260px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.prism-bg-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.prism-words {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px 18px;
+  padding: 0 24px;
+}
+.prism-word {
+  font-size: 42px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+/* 25. DIA BRUTALIST */
+.stage-brutalist {
+  width: 100%;
+  max-width: 720px;
+  border: 2px solid rgba(255, 255, 255, 0.22);
+  background: rgba(6, 8, 12, 0.88);
+  padding: 16px 20px 22px;
+}
+.brutalist-meta {
+  display: flex;
+  justify-content: space-between;
+  font-family: "Cascadia Code", "Consolas", monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: #94a3b8;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+}
+.brutalist-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.brutalist-cell {
+  font-size: 32px;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  padding: 6px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  line-height: 1.05;
+  display: inline-block;
+  will-change: transform;
+}
+.brutalist-cell.is-inverted {
+  border-color: transparent;
+}
+
+/* 26. CINEMA 35MM */
+.stage-cinema {
+  width: 100%;
+  max-width: 740px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #040507;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+}
+.cinema-bar {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 18px;
+  background: #000000;
+  font-family: "Cascadia Code", "Consolas", monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  color: #71717a;
+}
+.cinema-frame {
+  position: relative;
+  min-height: 185px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 32px;
+  background: radial-gradient(circle at 50% 45%, rgba(28, 34, 48, 0.45), rgba(4, 6, 10, 0.95));
+  overflow: hidden;
+}
+.cinema-lens-flare {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 420px;
+  height: 18px;
+  pointer-events: none;
+}
+.cinema-words {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 14px;
+  font-family: "LINE Seed Sans TH Only", "Georgia", "Cambria", serif;
+}
+.cinema-word {
+  font-size: 34px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+/* 27. HEARTBEAT EKG */
+.stage-ekg {
+  width: 100%;
+  max-width: 740px;
+  border-radius: 18px;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  background: rgba(5, 10, 16, 0.9);
+  padding: 14px 18px 20px;
+}
+.ekg-header {
+  display: flex;
+  justify-content: space-between;
+  font-family: "Cascadia Code", "Consolas", monospace;
+  font-size: 11.5px;
+  letter-spacing: 0.14em;
+  margin-bottom: 4px;
+}
+.ekg-bpm {
+  font-weight: 700;
+}
+.ekg-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.ekg-words {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 14px;
+  margin-top: 6px;
+  font-size: 24px;
+  letter-spacing: 0.01em;
+}
+
+/* ===== 28-33. EXTRA FUTURISTIC STYLES ===== */
+
+/* 29. QUANTUM SINGULARITY */
+.stage-blackhole {
+  position: relative;
+  width: 100%;
+  max-width: 700px;
+  height: 290px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.blackhole-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.blackhole-lyric-layer {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.blackhole-word {
+  position: absolute;
+  font-size: 46px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+/* 30. MECHA COCKPIT HUD */
+.stage-cockpit {
+  width: 100%;
+  max-width: 720px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  font-family: "Cascadia Code", "Consolas", monospace;
+}
+.cockpit-compass {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 14px;
+  border-top: 1px solid;
+  border-bottom: 1px solid;
+  font-size: 11.5px;
+  letter-spacing: 0.14em;
+  background: rgba(5, 11, 18, 0.55);
+}
+.cockpit-ticks {
+  opacity: 0.7;
+  letter-spacing: 0.25em;
+}
+.cockpit-main-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.cockpit-meter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 58px;
+}
+.meter-track {
+  width: 12px;
+  height: 150px;
+  border: 1px solid;
+  border-radius: 999px;
+  padding: 2px;
+  display: flex;
+  align-items: flex-end;
+  background: rgba(5, 11, 18, 0.7);
+}
+.meter-fill {
+  width: 100%;
+  border-radius: 999px;
+  transition: height 0.08s linear;
+}
+.meter-label {
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  opacity: 0.8;
+}
+.cockpit-center {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+.cockpit-pitch-line {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  opacity: 0.65;
+}
+.cockpit-word {
+  font-family: "LINE Seed Sans TH Only", "Segoe UI Variable Display", "Segoe UI", sans-serif;
+  font-size: 48px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  will-change: transform;
+}
+.cockpit-subline {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  font-size: 13px;
+}
+
+/* 31. LASER MATRIX */
+.stage-laser {
+  position: relative;
+  width: 100%;
+  max-width: 740px;
+  height: 270px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 16px;
+}
+.laser-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.laser-words {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px 18px;
+  padding: 0 28px 34px;
+}
+.laser-word {
+  font-size: 38px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  display: inline-block;
+  will-change: transform;
+}
+
+/* 32. HOLO SPECTRUM */
+.stage-eq {
+  width: 100%;
+  max-width: 720px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+.eq-words {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px 16px;
+}
+.eq-word {
+  font-size: 38px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  display: inline-block;
+  will-change: transform;
+}
+.eq-bars {
+  width: 100%;
+  max-width: 600px;
+  height: 118px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 8px;
+}
+.eq-bar {
+  flex: 1;
+  max-width: 16px;
+  border-radius: 6px 6px 2px 2px;
+  will-change: height, opacity;
+}
+
+/* 33. CHRONO PORTAL */
+.stage-portal {
+  position: relative;
+  width: 100%;
+  max-width: 640px;
+  height: 290px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.portal-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.portal-lyric-layer {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.portal-word {
+  position: absolute;
+  font-size: 46px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+/* ===== 34-40. MATRIX, PLASMA, TESSERACT, GLOBE, NEON, CASSETTE, RIPPLE ===== */
+
+/* 34. MATRIX RAIN */
+.stage-matrix {
+  position: relative;
+  width: 100%;
+  max-width: 740px;
+  height: 270px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 16px;
+}
+.matrix-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.matrix-words {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px 18px;
+  padding: 18px 28px;
+  border-radius: 14px;
+  background: rgba(4, 9, 14, 0.52);
+}
+.matrix-word {
+  font-family: "LINE Seed Sans TH Only", "Cascadia Code", "Consolas", monospace;
+  font-size: 36px;
+  font-weight: 800;
+  display: inline-block;
+  will-change: transform;
+}
+
+/* 35. PLASMA ARC */
+.stage-plasma {
+  position: relative;
+  width: 100%;
+  max-width: 740px;
+  height: 260px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.plasma-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.plasma-words {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px 18px;
+  padding: 0 54px;
+}
+.plasma-word {
+  font-size: 38px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  display: inline-block;
+  will-change: transform;
+}
+
+/* 36. 4D TESSERACT */
+.stage-tesseract {
+  position: relative;
+  width: 100%;
+  max-width: 640px;
+  height: 290px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.tesseract-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* 37. HOLO GLOBE */
+.stage-globe {
+  position: relative;
+  width: 100%;
+  max-width: 660px;
+  height: 290px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.globe-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.globe-coords {
+  position: absolute;
+  bottom: 6px;
+  z-index: 3;
+  font-family: "Cascadia Code", "Consolas", monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  opacity: 0.8;
+}
+
+/* 38. NEON TUBE */
+.stage-neon {
+  width: 100%;
+  max-width: 720px;
+  padding: 34px 36px;
+  border-radius: 22px;
+  border: 2px solid;
+  background: radial-gradient(circle at center, rgba(14, 18, 28, 0.72), rgba(5, 7, 12, 0.92));
+}
+.neon-words {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px 20px;
+}
+.neon-word {
+  font-size: 44px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  display: inline-block;
+}
+
+/* 39. CYBER CASSETTE */
+.stage-cassette {
+  width: 100%;
+  max-width: 560px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+.cassette-shell {
+  width: 100%;
+  max-width: 410px;
+  border-radius: 18px;
+  border: 1.5px solid;
+  background: rgba(12, 16, 26, 0.88);
+  padding: 12px 16px 10px;
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.65);
+}
+.cassette-label-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  border: 1px solid;
+  font-family: "Cascadia Code", "Consolas", monospace;
+  font-size: 11px;
+  margin-bottom: 6px;
+}
+.cassette-side {
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+.cassette-title {
+  flex: 1;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #f8fafc;
+}
+.cassette-counter {
+  color: #94a3b8;
+  font-variant-numeric: tabular-nums;
+}
+.cassette-reels-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.cassette-words {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 14px;
+  font-size: 28px;
+}
+
+/* 40. SONIC RIPPLE */
+.stage-ripple {
+  position: relative;
+  width: 100%;
+  max-width: 680px;
+  height: 280px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ripple-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* ===== 41-46. CUTE & COZY STYLES ===== */
+.cute-bg-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* 41. DREAMY CLOUDS */
+.stage-cute-clouds {
+  position: relative;
+  width: 100%;
+  max-width: 740px;
+  height: 270px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 24px;
+  background: radial-gradient(circle at 50% 40%, rgba(244, 114, 182, 0.14), rgba(167, 139, 250, 0.1) 55%, transparent 80%);
+  overflow: hidden;
+}
+.cute-clouds-words {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px 14px;
+  padding: 0 28px;
+}
+.cloud-pill-word {
+  font-size: 32px;
+  font-weight: 800;
+  padding: 6px 18px;
+  border-radius: 999px;
+  display: inline-block;
+  will-change: transform;
+  transition: background-color 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
+}
+.cloud-pill-word.is-active {
+  background: linear-gradient(135deg, #fbcfe8 0%, #ddd6fe 55%, #bae6fd 100%);
+  color: #3b0764;
+  box-shadow: 0 10px 28px rgba(244, 114, 182, 0.42), 0 0 0 3px rgba(255, 255, 255, 0.55);
+}
+.cloud-pill-word.is-past {
+  background: rgba(251, 207, 232, 0.16);
+  color: #fce7f3;
+}
+.cloud-pill-word.is-future {
+  color: rgba(248, 250, 252, 0.32);
+}
+
+/* 42. SAKURA BREEZE */
+.stage-cute-sakura {
+  position: relative;
+  width: 100%;
+  max-width: 740px;
+  height: 270px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 22px;
+}
+.sakura-words {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px 18px;
+  padding: 0 28px;
+}
+.sakura-word {
+  font-size: 40px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  display: inline-block;
+  will-change: transform;
+}
+
+/* 43. KAWAII STICKERS */
+.stage-cute-stickers {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 14px 16px;
+  max-width: 720px;
+  padding: 18px;
+}
+.kawaii-sticker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 32px;
+  font-weight: 800;
+  padding: 7px 18px;
+  border-radius: 18px;
+  border: 3.5px solid #ffffff;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.35);
+  will-change: transform;
+}
+.kawaii-sticker.is-future {
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow: none;
+}
+.kawaii-sticker {
+  position: relative;
+}
+/* Out of flow: charms fade/scale in without reflowing the neighbouring stickers */
+.sticker-charm {
+  position: absolute;
+  top: -12px;
+  font-size: 20px;
+  line-height: 1;
+  color: #ffffff;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+.sticker-charm.is-left {
+  left: -8px;
+}
+.sticker-charm.is-right {
+  right: -8px;
+}
+
+/* 44. BOBA POP */
+.stage-cute-boba {
+  position: relative;
+  width: 100%;
+  max-width: 720px;
+  height: 270px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.boba-stack-layer {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.boba-pill {
+  position: absolute;
+  font-size: 38px;
+  font-weight: 800;
+  padding: 8px 26px;
+  border-radius: 999px;
+  color: #fce7f3;
+  white-space: nowrap;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+.boba-pill.is-active {
+  background: linear-gradient(180deg, #fff1f2 0%, #fbcfe8 100%);
+  color: #831843;
+  box-shadow: 0 12px 30px rgba(244, 114, 182, 0.45), inset 0 2px 0 #ffffff;
+}
+
+/* 45. COZY DIARY (Crisp pastel notebook card) */
+.stage-cute-notebook {
+  position: relative;
+  width: 100%;
+  max-width: 540px;
+  padding: 26px 30px 30px;
+  border-radius: 22px;
+  background-color: #fffbf2;
+  background-image: radial-gradient(rgba(244, 114, 182, 0.25) 1.2px, transparent 1.2px);
+  background-size: 18px 18px;
+  border: 2px solid #fbcfe8;
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.5);
+  color: #4a2c3a;
+}
+.washi-tape {
+  position: absolute;
+  top: -11px;
+  width: 78px;
+  height: 22px;
+  border-radius: 4px;
+  opacity: 0.85;
+}
+.washi-tape.left {
+  left: 28px;
+  background: #f9a8d4;
+  transform: rotate(-7deg);
+}
+.washi-tape.right {
+  right: 28px;
+  background: #a7f3d0;
+  transform: rotate(6deg);
+}
+.notebook-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #db2777;
+  margin-bottom: 14px;
+  padding-bottom: 8px;
+  border-bottom: 1.5px dashed #fbcfe8;
+}
+.notebook-words {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 10px;
+}
+.notebook-word {
+  font-size: 27px;
+  font-weight: 700;
+  padding: 2px 10px;
+  border-radius: 10px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.notebook-word.is-active {
+  background: linear-gradient(180deg, transparent 38%, #fde68a 38%, #fbcfe8 95%);
+  color: #831843;
+}
+.notebook-word.is-past {
+  color: #5b3a4a;
+}
+.notebook-word.is-future {
+  color: rgba(91, 58, 74, 0.34);
+}
+
+/* 46. SLEEPY MOON */
+.stage-cute-moon {
+  position: relative;
+  width: 100%;
+  max-width: 700px;
+  height: 280px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.moon-word {
+  position: absolute;
+  font-size: 44px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+/* ===== OVERLAY WINDOWS ===== */
+.overlay-ambient {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 46px 48px 34px;
+  overflow: hidden;
+}
+
+.ambient-backdrop {
+  position: absolute;
+  inset: -20px;
+  background-size: cover;
+  background-position: center;
+  filter: blur(18px) saturate(1.2);
+  opacity: 0.58;
+  pointer-events: none;
+}
+
+.ambient-scrim {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(6, 9, 16, 0.28), rgba(4, 6, 12, 0.72));
+  pointer-events: none;
+}
+
+.ambient-clock-block {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+.ambient-date {
+  font-size: 18px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.72);
+}
+.ambient-time {
+  font-size: 76px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  color: #ffffff;
+}
+
+.ambient-stage-wrap {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ambient-footer {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 900px;
+}
+
+.ambient-track-pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 13px;
+  color: #e2e8f0;
+}
+.ambient-art {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.ambient-exit-btn {
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 12.5px;
+  cursor: pointer;
+}
+.ambient-exit-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+}
+
+/* Unlocked Click-Through Desktop Overlay */
+.overlay-unlocked {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 40px 48px 54px;
+  pointer-events: none;
+}
+
+.unlocked-card {
+  width: 100%;
+  max-width: 840px;
+  min-height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 6px 24px rgba(0, 0, 0, 0.85));
+}
+
+/* ===== 21-22. ACTION & COMIC STYLES ===== */
+
+/* 21. SPEED RAMP */
+.stage-action-ramp {
+  position: relative;
+  width: 100%;
+  max-width: 760px;
+  height: 300px;
+  overflow: hidden;
+  border-radius: 14px;
+  background:
+    radial-gradient(ellipse at center, rgba(255, 255, 255, 0.06), transparent 62%),
+    #07080b;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+}
+.stage-action-ramp::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.08) 1px, transparent 1.4px);
+  background-size: 7px 7px;
+  -webkit-mask-image: radial-gradient(ellipse at center, transparent 40%, #000 95%);
+  mask-image: radial-gradient(ellipse at center, transparent 40%, #000 95%);
+}
+.ramp-speedlines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.ramp-flash {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, #ffffff 0%, var(--ramp-accent) 38%, transparent 72%);
+  mix-blend-mode: screen;
+  will-change: opacity;
+}
+.ramp-camera {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform;
+}
+.ramp-trail {
+  position: absolute;
+  top: 26px;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 10px;
+  padding: 0 32px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+}
+.ramp-trail-word {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+.ramp-trail-sep {
+  color: var(--ramp-accent);
+  opacity: 0.75;
+}
+.ramp-hero-zone {
+  position: relative;
+  width: 100%;
+  height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ramp-hero {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 26px;
+  white-space: nowrap;
+  will-change: transform, opacity, filter;
+}
+.ramp-plate {
+  position: absolute;
+  inset: 16% -2%;
+  background: var(--ramp-accent);
+  transform-origin: left center;
+  border-radius: 3px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+}
+.ramp-hero-text {
+  position: relative;
+  font-weight: 900;
+  font-style: italic;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: #ffffff;
+  -webkit-text-stroke: 2px #07080b;
+  paint-order: stroke fill;
+}
+.ramp-hud {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: 18px;
+  display: flex;
+  justify-content: space-between;
+  font-family: "LINE Seed Sans TH Only", "Cascadia Code", "Consolas", monospace;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  color: rgba(255, 255, 255, 0.5);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 22. SLASH CUT */
+.stage-action-slash {
+  width: 100%;
+  max-width: 740px;
+  padding: 14px 22px 22px;
+}
+.slash-panel {
+  position: relative;
+  padding: 38px 28px 30px;
+  border: 4px solid #f5f1e8;
+  background-color: #0b0c10;
+  background-image: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--slash-accent) 30%, transparent) 1.3px,
+    transparent 1.8px
+  );
+  background-size: 9px 9px;
+  box-shadow: 10px 10px 0 color-mix(in srgb, var(--slash-accent) 70%, #000000);
+  will-change: transform;
+}
+.slash-caption {
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  padding: 5px 12px;
+  background: #f5f1e8;
+  color: #0b0c10;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.16em;
+}
+.slash-words {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 18px;
+  transform: skewX(4deg); /* counter the panel skew so the type stays upright */
+}
+.slash-word {
+  position: relative;
+  display: inline-block;
+  isolation: isolate;
+  font-size: 36px;
+  font-weight: 900;
+  font-style: italic;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  will-change: transform, opacity;
+}
+.slash-half {
+  display: block;
+  white-space: nowrap;
+  text-shadow: 3px 3px 0 #000000;
+  will-change: transform;
+}
+.slash-half.is-top {
+  position: relative;
+  clip-path: polygon(0 0, 100% 0, 100% 40%, 0 64%);
+}
+.slash-half.is-bottom {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0 64%, 100% 40%, 100% 100%, 0 100%);
+}
+.slash-half.is-future {
+  -webkit-text-stroke: 1.2px rgba(245, 241, 232, 0.25);
+  text-shadow: none;
+}
+.slash-burst {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 150%;
+  aspect-ratio: 1;
+  z-index: -1;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+.slash-streak {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 100%;
+  height: 4px;
+  margin-top: -2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, #ffffff 40%, var(--slash-accent) 70%, transparent);
+  box-shadow: 0 0 12px var(--slash-accent);
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* ===== 23-26. MOVIE GENRE STYLES ===== */
+
+/* Shared film grain: one static noise tile, jittered per frame via background-position */
+.film-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.6 -0.35'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  background-size: 160px 160px;
+  opacity: 0.12;
+  mix-blend-mode: overlay;
+}
+
+/* 23. NOIR BLINDS */
+.stage-noir {
+  position: relative;
+  width: 100%;
+  max-width: 760px;
+  height: 280px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: radial-gradient(ellipse at 30% 20%, #1b1c1f, #060607 70%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.noir-slats {
+  position: absolute;
+  inset: -20px;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(-28deg, rgba(255, 255, 255, 0.035) 0 16px, transparent 16px 30px);
+}
+.noir-rain {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.noir-text {
+  position: relative;
+  max-width: 660px;
+  padding: 0 30px;
+}
+.noir-words {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 16px;
+  font-family: "LINE Seed Sans TH Only", "Bodoni MT", "Didot", "Georgia", serif;
+  font-size: 44px;
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+.noir-words.is-lit {
+  position: absolute;
+  inset: 0;
+  padding: 0 30px;
+  will-change: opacity, mask-image;
+}
+.noir-word {
+  white-space: nowrap;
+}
+.noir-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 45%, rgba(0, 0, 0, 0.75) 100%);
+}
+
+/* 24. SILENT INTERTITLE */
+.stage-silent {
+  width: 100%;
+  max-width: 700px;
+  padding: 10px;
+}
+.silent-card {
+  position: relative;
+  overflow: hidden;
+  min-height: 230px;
+  padding: 40px 48px 34px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  background: radial-gradient(ellipse at center, #1d1a15 0%, #0c0a08 80%);
+  will-change: transform, clip-path;
+}
+.silent-border {
+  position: absolute;
+  inset: 12px;
+  border: 2px solid rgba(239, 230, 207, 0.55);
+  outline: 1px solid rgba(239, 230, 207, 0.28);
+  outline-offset: 5px;
+  pointer-events: none;
+}
+.silent-corner {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: #efe6cf;
+  transform: rotate(45deg);
+}
+.silent-corner.tl { top: -6px; left: -6px; }
+.silent-corner.tr { top: -6px; right: -6px; }
+.silent-corner.bl { bottom: -6px; left: -6px; }
+.silent-corner.br { bottom: -6px; right: -6px; }
+.silent-words {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 12px;
+  max-width: 560px;
+  font-family: "LINE Seed Sans TH Only", "Bodoni MT", "Didot", "Georgia", serif;
+  font-size: 34px;
+  line-height: 1.3;
+  color: #efe6cf;
+  text-align: center;
+}
+.silent-word {
+  white-space: nowrap;
+}
+.silent-flourish {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  opacity: 0.7;
+}
+.silent-rule {
+  width: 120px;
+  height: 1px;
+  background: #efe6cf;
+}
+.silent-diamond {
+  width: 6px;
+  height: 6px;
+  background: #efe6cf;
+  transform: rotate(45deg);
+}
+.silent-scratch {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: rgba(239, 230, 207, 0.9);
+  pointer-events: none;
+}
+.silent-dust {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(239, 230, 207, 0.75);
+  pointer-events: none;
+}
+.silent-card .film-grain {
+  opacity: 0.22;
+}
+.silent-flicker {
+  position: absolute;
+  inset: 0;
+  background: #000000;
+  pointer-events: none;
+}
+
+/* 25. FOUND FOOTAGE */
+.stage-vhs {
+  position: relative;
+  width: 100%;
+  max-width: 760px;
+  height: 290px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: radial-gradient(ellipse at center, #1a1f24 0%, #07090b 85%);
+  font-family: "LINE Seed Sans TH Only", "Consolas", "Cascadia Code", monospace;
+}
+.vhs-frame {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform;
+}
+.vhs-words {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 18px;
+  max-width: 620px;
+  padding: 0 30px;
+  font-size: 38px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #f5f5f0;
+  filter: blur(0.35px);
+}
+.vhs-word {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+.vhs-band {
+  position: absolute;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.07) 40%, rgba(255, 255, 255, 0.12) 50%, rgba(255, 255, 255, 0.07) 60%, transparent);
+  mix-blend-mode: screen;
+}
+.vhs-scanlines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(180deg, rgba(0, 0, 0, 0.28) 0 1px, transparent 1px 3px);
+}
+.vhs-noise {
+  mix-blend-mode: screen;
+}
+.vhs-osd {
+  position: absolute;
+  inset: 18px 22px;
+  pointer-events: none;
+  color: #f5f5f0;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.7);
+  font-variant-numeric: tabular-nums;
+}
+.vhs-corner {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-color: rgba(245, 245, 240, 0.85);
+  border-style: solid;
+  border-width: 0;
+}
+.vhs-corner.tl { top: 0; left: 0; border-top-width: 2px; border-left-width: 2px; }
+.vhs-corner.tr { top: 0; right: 0; border-top-width: 2px; border-right-width: 2px; }
+.vhs-corner.bl { bottom: 0; left: 0; border-bottom-width: 2px; border-left-width: 2px; }
+.vhs-corner.br { bottom: 0; right: 0; border-bottom-width: 2px; border-right-width: 2px; }
+.vhs-rec,
+.vhs-mode,
+.vhs-tc,
+.vhs-date {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.vhs-rec { top: 8px; left: 32px; }
+.vhs-mode { top: 8px; right: 32px; }
+.vhs-tc { bottom: 8px; left: 32px; }
+.vhs-date { bottom: 8px; right: 32px; }
+.vhs-rec-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ff2d3d;
+  box-shadow: 0 0 8px rgba(255, 45, 61, 0.8);
+}
+.vhs-battery {
+  position: relative;
+  width: 22px;
+  height: 11px;
+  border: 2px solid #f5f5f0;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #f5f5f0 0 60%, transparent 60%);
+  background-clip: content-box;
+  padding: 1px;
+}
+.vhs-battery::after {
+  content: '';
+  position: absolute;
+  right: -5px;
+  top: 2px;
+  width: 3px;
+  height: 4px;
+  background: #f5f5f0;
+}
+
+/* 26. SPY DOSSIER */
+.stage-dossier {
+  width: 100%;
+  max-width: 700px;
+  padding: 16px 24px 24px;
+}
+.dossier-paper {
+  position: relative;
+  padding: 30px 40px 26px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.25), transparent 30%),
+    #e6dcc3;
+  color: #1c1a16;
+  font-family: "LINE Seed Sans TH Only", "Courier New", "Consolas", monospace;
+  box-shadow: 0 22px 46px rgba(0, 0, 0, 0.6), inset 0 0 40px rgba(120, 95, 50, 0.18);
+  will-change: transform;
+}
+.dossier-clip {
+  position: absolute;
+  top: -22px;
+  left: 34px;
+  width: 20px;
+  height: 56px;
+}
+.dossier-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  opacity: 0.8;
+}
+.dossier-head span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dossier-rule {
+  height: 2px;
+  margin: 10px 0 20px;
+  background: repeating-linear-gradient(90deg, #1c1a16 0 10px, transparent 10px 14px);
+  opacity: 0.55;
+}
+.dossier-words {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.dossier-word {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+}
+.dossier-text {
+  position: relative;
+}
+.dossier-marker {
+  position: absolute;
+  inset: 12% -4px 6%;
+  transform-origin: left center;
+  border-radius: 2px;
+  will-change: transform;
+}
+.dossier-bar {
+  position: absolute;
+  inset: 8% -3px 4%;
+  background: #121110;
+  transform-origin: right center;
+  border-radius: 1px;
+  will-change: transform;
+}
+.dossier-foot {
+  margin-top: 22px;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  opacity: 0.55;
+}
+.dossier-stamp {
+  position: absolute;
+  right: 34px;
+  bottom: 26px;
+  padding: 6px 14px;
+  border: 4px double currentColor;
+  border-radius: 6px;
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: 0.16em;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* ===== PRESS FEEDBACK ===== */
+.nav-btn:active,
+.btn-outline:active,
+.btn-solid:active,
+.icon-btn:active,
+.nudge-btn:active,
+.win-btn:active,
+.credit-link:active {
+  transform: scale(0.97);
+}
+
+/* ===== REDUCED MOTION ===== */
+@media (prefers-reduced-motion: reduce) {
+  .anim-card-spring,
+  .anim-slide-fade,
+  .popover-panel,
+  .style-name {
+    animation-duration: 0.01ms;
+  }
+  .code-cursor {
+    animation: none;
+  }
+  .app-shell {
+    transition-duration: 0.01ms;
+  }
+  .nav-btn:active,
+  .btn-outline:active,
+  .btn-solid:active,
+  .icon-btn:active,
+  .nudge-btn:active,
+  .win-btn:active,
+  .credit-link:active {
+    transform: none;
+  }
+}
+
+/* 27. FLOW — scrolling lyric sheet with weighted words */
+.stage-flow {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  /* Breathing room between the panel and the lyrics; the viewport bleed below stops at it. */
+  --flow-gap: 64px;
+  gap: var(--flow-gap);
+  padding: 0 28px;
+  box-sizing: border-box;
+  container-type: inline-size;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+.flow-lyrics {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  align-self: stretch;
+  z-index: 1;
+}
+@container (max-width: 640px) {
+  .flow-panel {
+    display: none;
+  }
+}
+.flow-dust {
+  display: block;
+  position: absolute;
+  inset: -40px -60px;
+  width: calc(100% + 120px);
+  height: calc(100% + 80px);
+  pointer-events: none;
+}
+.flow-viewport {
+  /* Effects (glow, sparks, embers, rays) may spill sideways past the lyric column. On the left
+     they spill into the gap and fade out before the panel; the text wraps at the column width. */
+  --flow-bleed-l: var(--flow-gap, 64px);
+  --flow-bleed-r: 140px;
+  /* Half the lyric block's width; the block's left edge is where the text starts. */
+  --flow-half-sheet: min((100% - var(--flow-bleed-l) - var(--flow-bleed-r) - 16px) / 2, 410px * var(--lyric-scale, 1));
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--flow-bleed-l) * -1);
+  right: calc(var(--flow-bleed-r) * -1);
+  overflow: hidden;
+  /* Depth for the Ship-style drift on .flow-anchor (same lens as Ship's wall). The eye sits
+     level with the text's left edge, so tilting toward the viewer never pushes that edge
+     sideways into the panel. */
+  perspective: 950px;
+  perspective-origin: calc(50% + (var(--flow-bleed-l) - var(--flow-bleed-r)) / 2 - var(--flow-half-sheet)) 50%;
+  -webkit-mask-image:
+    linear-gradient(180deg, transparent 0%, #000 22%, #000 72%, transparent 100%),
+    linear-gradient(90deg, transparent 0, #000 var(--flow-bleed-l));
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(180deg, transparent 0%, #000 22%, #000 72%, transparent 100%),
+    linear-gradient(90deg, transparent 0, #000 var(--flow-bleed-l));
+  mask-composite: intersect;
+}
+.flow-anchor {
+  position: absolute;
+  top: 30%;
+  left: var(--flow-bleed-l);
+  right: var(--flow-bleed-r);
+  padding: 0 8px;
+  /* The drift pivots on the text's left edge, so that edge holds still while the rest sways. */
+  transform-origin: calc(50% - min(50% - 8px, 410px * var(--lyric-scale, 1))) 0;
+}
+.flow-sheet {
+  /* The lyric block sits centred in the column; the text inside reads left-aligned as normal. */
+  position: relative;
+  width: 100%;
+  max-width: calc(820px * var(--lyric-scale, 1));
+  margin: 0 auto;
+}
+.flow-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.28em;
+  /* Every line is laid out once at the sung size and never re-wraps; FlowStyle stacks the lines
+     and shows the others smaller with transform: scale() on springs (no per-frame layout). */
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  transform-origin: 0 0;
+  padding-bottom: 0.32em;
+  font-size: calc(60px * var(--lyric-scale, 1));
+  font-weight: 900;
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+  transition:
+    opacity 0.45s ease,
+    filter 0.45s ease;
+}
+.flow-word.is-outline,
+.flow-fx-fill.is-outline {
+  -webkit-text-fill-color: transparent;
+  background: none;
+}
+/* Each word sits in a slot that FlowStyle glides into place (x and y) when lines re-wrap */
+.flow-slot {
+  display: inline-block;
+  white-space: nowrap;
+}
+/* A line stepping back from being sung fades its colors instead of snapping */
+.flow-line:not(.is-active) .flow-word {
+  transition:
+    color 0.5s ease,
+    text-shadow 0.5s ease,
+    -webkit-text-stroke-color 0.5s ease;
+}
+.flow-word-group {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.14em;
+  white-space: nowrap;
+}
+.flow-inline-sticker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  width: 0.72em;
+  height: 0.72em;
+  border-radius: 0.18em;
+  background: #f4f1ea;
+  border: 0.05em solid #0b1220;
+  box-shadow: 0 0.06em 0 rgba(0, 0, 0, 0.35);
+}
+.flow-inline-sticker svg {
+  width: 62%;
+  height: 62%;
+}
+.flow-word {
+  display: inline-block;
+  white-space: nowrap;
+  transform-origin: 50% 85%;
+}
+.flow-bass {
+  position: absolute;
+  top: 34%;
+  left: 40%;
+  width: 520px;
+  height: 260px;
+  pointer-events: none;
+}
+.flow-word.is-small {
+  font-size: 0.55em;
+  font-weight: 900;
+  letter-spacing: -0.005em;
+  /* Segoe UI Variable tops out at Bold, so thicken the small words with a stroke in their own
+     colour (faux-bold); themed/gradient words have a transparent colour and are unaffected. */
+  -webkit-text-stroke: 0.045em currentColor;
+}
+/* Lines that aren't being sung are shown scaled down, which thins them; thicken them a little. */
+.flow-line:not(.is-active) .flow-word {
+  -webkit-text-stroke: 0.03em currentColor;
+}
+.flow-line:not(.is-active) .flow-word.is-small {
+  -webkit-text-stroke: 0.06em currentColor;
+}
+@media (prefers-reduced-motion: reduce) {
+  .flow-line {
+    transition: none;
+  }
+}
+
+/* Flow side panel: now playing, progress and the current lyric topic */
+.flow-panel {
+  position: relative;
+  /* Above the lyric column, so nothing from the lyrics can draw over the cards. */
+  z-index: 2;
+  flex: none;
+  width: 320px;
+  height: 462px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.flow-panel > .flow-card {
+  flex: none;
+}
+.flow-card {
+  /* No backdrop blur: the dust and glow behind move every frame, and re-blurring three cards
+     each frame costs more than the look is worth. A slightly denser glass reads the same. */
+  position: relative;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: linear-gradient(180deg, rgba(40, 52, 72, 0.72), rgba(18, 26, 40, 0.66));
+  overflow: hidden;
+}
+.flow-tnum {
+  font-variant-numeric: tabular-nums;
+}
+.flow-cover {
+  height: 180px;
+  background: #0a0f1a;
+}
+.flow-cover-img,
+.flow-cover-fallback {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.flow-cover-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.flow-cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 50%, rgba(0, 0, 0, 0.65));
+  pointer-events: none;
+}
+.flow-chip {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px 5px 9px;
+  border-radius: 999px;
+  background: rgba(14, 18, 26, 0.72);
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.flow-cover-foot {
+  position: absolute;
+  left: 14px;
+  right: 12px;
+  bottom: 9px;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: #fff;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+}
+.flow-cover-meta {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-transform: uppercase;
+}
+.flow-track {
+  height: 108px;
+  box-sizing: border-box;
+  padding: 16px 18px;
+}
+.flow-track-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+.flow-track-names {
+  min-width: 0;
+}
+.flow-track-title {
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.flow-track-artist {
+  margin-top: 2px;
+  font-size: 13px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.flow-meter {
+  flex: none;
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 16px;
+  margin-top: 3px;
+}
+.flow-meter span {
+  width: 3px;
+  height: 100%;
+  border-radius: 2px;
+  transform-origin: bottom center;
+}
+.flow-progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 15px;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 10.5px;
+  font-weight: 600;
+}
+.flow-progress > span {
+  flex: none;
+  min-width: 30px;
+}
+.flow-progress > span:last-child {
+  text-align: right;
+}
+.flow-bar {
+  position: relative;
+  flex: 1;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+}
+.flow-bar-fill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: rgba(255, 255, 255, 0.85);
+  transform-origin: left center;
+}
+.flow-bar-knob {
+  position: absolute;
+  top: 50%;
+  width: 11px;
+  height: 11px;
+  margin: -5.5px 0 0 -5.5px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+}
+.flow-moment {
+  height: 146px;
+  padding: 14px 18px 16px;
+  box-sizing: border-box;
+  transition: border-color 0.3s ease;
+}
+.flow-moment-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.flow-moment-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 800;
+}
+.flow-moment-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+}
+.flow-moment-tag {
+  font-size: 12.5px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.flow-stripe {
+  height: 5px;
+  margin: 10px 0 14px;
+  border-radius: 2px;
+  background: repeating-linear-gradient(115deg, var(--flow-hl, #38bdf8) 0 14px, transparent 14px 22px);
+  background-size: 200px 100%;
+  opacity: 0.75;
+  animation: flow-stripe-march 1.6s linear infinite;
+}
+@keyframes flow-stripe-march {
+  to {
+    background-position: 200px 0;
+  }
+}
+.flow-moment-body {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  animation: flow-moment-in 0.35s ease-out;
+}
+@keyframes flow-moment-in {
+  from {
+    opacity: 0;
+  }
+}
+.flow-sticker {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 15px;
+  background: #f4f1ea;
+  border: 3px solid #0b1220;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.35);
+  transform: rotate(-4deg);
+}
+.flow-moment-text {
+  min-width: 0;
+}
+.flow-moment-big {
+  font-size: 23px;
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.flow-moment-sub {
+  margin-top: 4px;
+  font-size: 13.5px;
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  .flow-stripe,
+  .flow-moment-body {
+    animation: none;
+  }
+}
+
+/* Flow: the sung word's effects */
+.flow-fx {
+  position: relative;
+}
+.flow-fx-fill {
+  position: relative;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.flow-fx-echo {
+  position: absolute;
+  inset: 0;
+  filter: blur(1.5px);
+  transform-origin: 50% 55%;
+  pointer-events: none;
+}
+.flow-fx-sparks {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.flow-fx-sparks > span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  margin: -2px 0 0 -2px;
+  border-radius: 50%;
+}
+
+/* Flow: themed word effects (fire, water, stars, love, electric, ice, gold, night, sun, sky, music, speed, boom) */
+.fxt-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.fxt-layer > * {
+  position: absolute;
+}
+.fxt-dot {
+  border-radius: 50%;
+  margin: -2px 0 0 -2px;
+}
+.fxt-sprite,
+.fxt-note {
+  display: block;
+  line-height: 1;
+  margin: -7px 0 0 -7px;
+}
+.fxt-sprite svg {
+  display: block;
+  overflow: visible;
+}
+.fxt-note {
+  font-family: "Segoe UI Symbol", "Segoe UI", sans-serif;
+  font-weight: 700;
+  text-shadow: 0 0 8px currentColor;
+}
+.fxt-aura {
+  inset: -30% -18% -10%;
+  border-radius: 50%;
+  transform-origin: 50% 90%;
+}
+.fxt-drop {
+  width: 2px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, transparent, #bfe8ff);
+}
+.fxt-ring {
+  border: 1.5px solid;
+  border-radius: 50%;
+}
+.fxt-bolt {
+  inset: -45% -6%;
+  width: 112%;
+  height: 190%;
+  overflow: visible;
+  filter: drop-shadow(0 0 4px #9ef0ff) drop-shadow(0 0 10px #5ee7ff);
+}
+.fxt-coin {
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff8d6, #ffc83d 55%, #a86a00);
+  box-shadow: 0 0 6px rgba(255, 200, 61, 0.7);
+}
+.fxt-halo {
+  inset: -45% -14%;
+  border: 1.5px solid;
+  border-radius: 50%;
+}
+.fxt-rays {
+  left: 50%;
+  top: 50%;
+  width: 3.2em;
+  height: 3.2em;
+  margin: -1.6em 0 0 -1.6em;
+  overflow: visible;
+}
+.fxt-wisp {
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.45);
+  filter: blur(4px);
+}
+.fxt-streak {
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, #9af2ff);
+}
+.fxt-shock {
+  left: 50%;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border: 2.5px solid;
+  border-radius: 50%;
+}
+
+/* Themed words on lines already sung keep their theme fill */
+.flow-word.is-themed {
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Flow: emoji / icon badge pinned to a word's top-right corner (overlays, so nothing reflows) */
+.flow-slot {
+  position: relative;
+}
+.flow-badge {
+  position: absolute;
+  top: -0.34em;
+  right: -0.42em;
+  width: 0.66em;
+  height: 0.66em;
+  z-index: 2;
+  pointer-events: none;
+  transform-origin: 50% 60%;
+  filter: drop-shadow(0 0.04em 0.05em rgba(0, 0, 0, 0.45));
+}
+.flow-badge.is-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.16em;
+  background: #f4f1ea;
+  border: 0.045em solid #0b1220;
+}
+.flow-badge.is-icon svg {
+  width: 62%;
+  height: 62%;
+}
+
+/* Flow: key-word text styles. Shape (font, spacing, padding) applies always so lines never
+   reflow; the look switches on with .is-sung. --hl / --hl-deep come from the palette. */
+.emph-italic .flow-word {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.emph-spaced .flow-word {
+  font-size: 0.74em;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.emph-boxed {
+  padding: 0 0.16em;
+  border-radius: 0.14em;
+  transition:
+    background-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.emph-marker {
+  isolation: isolate;
+}
+.emph-marker::before {
+  content: "";
+  position: absolute;
+  left: -0.1em;
+  right: -0.1em;
+  top: 50%;
+  bottom: 4%;
+  z-index: -1;
+  border-radius: 0.08em;
+  background: var(--hl);
+  opacity: 0.45;
+  transform: scaleX(0) skewX(-12deg);
+  transform-origin: left center;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Outline: hollow letters in the highlight colour */
+.emph-outline.is-sung .flow-word,
+.emph-outline.is-sung .flow-fx-fill {
+  background: none !important;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 0.045em var(--hl);
+}
+/* Extrude: solid letters with a stacked 3D edge */
+.emph-extrude.is-sung .flow-word,
+.emph-extrude.is-sung .flow-fx-fill {
+  background: none !important;
+  -webkit-text-fill-color: var(--hl);
+  text-shadow:
+    0.02em 0.02em 0 var(--hl-deep),
+    0.04em 0.04em 0 var(--hl-deep),
+    0.06em 0.06em 0 var(--hl-deep),
+    0.08em 0.08em 0 var(--hl-deep),
+    0.1em 0.12em 0.14em rgba(0, 0, 0, 0.55) !important;
+}
+/* Marker: a highlighter swipe behind white letters */
+.emph-marker.is-sung::before {
+  transform: scaleX(1) skewX(-12deg);
+}
+.emph-marker.is-sung .flow-word,
+.emph-marker.is-sung .flow-fx-fill {
+  background: none !important;
+  -webkit-text-fill-color: #ffffff;
+}
+/* Boxed: dark letters on a tilted highlight label */
+.emph-boxed.is-sung {
+  background-color: var(--hl);
+  box-shadow: 0 0.07em 0 var(--hl-deep);
+  transform: rotate(-2.5deg);
+}
+.emph-boxed.is-sung .flow-word,
+.emph-boxed.is-sung .flow-fx-fill {
+  background: none !important;
+  -webkit-text-fill-color: #0b1220;
+  -webkit-text-stroke: 0;
+  text-shadow: none !important;
+}
+.emph-boxed.is-sung .flow-fx {
+  filter: none !important;
+}
+/* Glitch: white letters with a split red/cyan edge that twitches now and then */
+.emph-glitch.is-sung .flow-word,
+.emph-glitch.is-sung .flow-fx-fill {
+  background: none !important;
+  -webkit-text-fill-color: #ffffff;
+  animation: flow-glitch 2.6s steps(1) infinite;
+}
+@keyframes flow-glitch {
+  0%,
+  100% {
+    text-shadow: -0.045em 0 #ff2a6d, 0.045em 0 #2de2e6;
+  }
+  90% {
+    text-shadow: -0.11em 0.02em #ff2a6d, 0.09em -0.02em #2de2e6;
+  }
+  94% {
+    text-shadow: 0.07em 0 #ff2a6d, -0.07em 0 #2de2e6;
+  }
+}
+/* Chrome: polished metal letters */
+.emph-chrome.is-sung .flow-word:not(.flow-fx),
+.emph-chrome.is-sung .flow-fx-fill {
+  background: linear-gradient(180deg, #ffffff 0%, #dfe7f1 38%, #7f8c9c 52%, #f4f8fc 68%, #b9c3d0 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none !important;
+}
+.emph-chrome.is-sung .flow-word:not(.flow-fx) {
+  filter: drop-shadow(0 0.04em 0 rgba(0, 0, 0, 0.5)) drop-shadow(0 0 0.2em var(--hl));
+}
+/* Italic and Spaced keep the normal sung colour; they change the letterforms instead. */
+@media (prefers-reduced-motion: reduce) {
+  .emph-glitch.is-sung .flow-word,
+  .emph-glitch.is-sung .flow-fx-fill {
+    animation: none;
+    text-shadow: -0.045em 0 #ff2a6d, 0.045em 0 #2de2e6;
+  }
+}
+
+/* Emoji characters (system emoji font) used in place of a Liner drawing */
+.flow-emoji-char {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  font-family: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif;
+  font-style: normal;
+  font-weight: 400;
+}
+.flow-badge.is-char {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.flow-badge.is-char .flow-emoji-char {
+  font-size: 0.6em;
+}
+.flow-sticker .flow-emoji-char {
+  font-size: 32px;
+}
+
+/* Emoji settings panel */
+.popover-emoji {
+  width: 460px;
+  max-height: min(70vh, 620px);
+  overflow-y: auto;
+}
+.btn-text {
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.btn-text:hover {
+  color: var(--ink);
+  background: var(--rule);
+}
+.emoji-list {
+  display: flex;
+  flex-direction: column;
+}
+.emoji-row {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  border-top: 1px solid var(--rule);
+}
+.emoji-preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+}
+.emoji-off-mark {
+  color: var(--ink-2);
+  font-size: 18px;
+}
+.emoji-name {
+  min-width: 0;
+}
+.emoji-name .toggle-sub {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.emoji-choices {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.emoji-chip,
+.emoji-input {
+  height: 30px;
+  min-width: 30px;
+  padding: 0 4px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.emoji-chip.is-char,
+.emoji-input {
+  font-family: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif;
+  font-size: 16px;
+}
+.emoji-chip.is-off {
+  padding: 0 7px;
+  color: var(--ink-2);
+}
+.emoji-chip:hover,
+.emoji-input:hover {
+  border-color: var(--ink-2);
+}
+.emoji-chip[aria-pressed="true"],
+.emoji-input.is-active {
+  border-color: var(--ink);
+  background: var(--rule);
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+.emoji-input {
+  width: 34px;
+  text-align: center;
+  cursor: text;
+}
+.emoji-input::placeholder {
+  color: var(--ink-2);
+  font-family: inherit;
+}
+.emoji-chip:focus-visible,
+.emoji-input:focus-visible,
+.btn-text:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}
+
+/* Narrow windows: secondary buttons fold to their icons (tooltips and labels keep the words),
+   so the style name and the top bar never get crowded. */
+@media (max-width: 980px) {
+  .squeeze-label {
+    display: none;
+  }
+  .top-nav .nav-btn,
+  .topbar-right .nav-btn {
+    padding: 0 8px;
+  }
+  .now-playing {
+    max-width: 160px;
+  }
+}
+
+/* Sung-word glow: a blurred copy behind the letters. Its blur never changes, only its opacity,
+   so the browser blurs it once and then just fades a cached layer. */
+.flow-fx-glow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  filter: blur(9px);
+  pointer-events: none;
+  will-change: opacity;
+}
+.flow-fx {
+  isolation: isolate;
+}
+.emph-boxed.is-sung .flow-fx-glow {
+  display: none;
+}
+
+/* ===== AMBIENT RIM LIGHTING (LUMN-STYLE) ===== */
+.ambient-rim-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  display: block;
+}
+.ambient-rim-canvas.is-preview-rim {
+  z-index: 4;
+  border-radius: inherit;
+}
+.ambient-rim-canvas.is-lockscreen-rim {
+  z-index: 8;
+}
+.ambient-rim-canvas.is-desktop-rim {
+  position: fixed;
+  z-index: 10;
+}
+
+.rim-nav-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: 0 0 8px currentColor;
+}
+
+.popover-ambient {
+  width: 348px;
+  max-height: calc(100vh - 76px);
+  overflow-y: auto;
+}
+
+.rim-status-pill {
+  appearance: none;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid var(--rule);
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
+}
+.rim-status-pill:hover {
+  color: var(--ink);
+  border-color: var(--ink);
+}
+.rim-status-pill.is-active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--on-ink);
+}
+.rim-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.55;
+}
+.rim-status-pill.is-active .rim-status-dot {
+  opacity: 1;
+}
+
+.rim-control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.rim-field-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+
+.rim-segmented {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  padding: 3px;
+  border-radius: 8px;
+  border: 1px solid var(--rule);
+  background: color-mix(in srgb, var(--inset) 50%, transparent);
+}
+.rim-seg-btn {
+  appearance: none;
+  height: 28px;
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+.rim-seg-btn:hover {
+  color: var(--ink);
+}
+.rim-seg-btn.is-active {
+  background: var(--ink);
+  color: var(--on-ink);
+  font-weight: 600;
+}
+
+.rim-slider-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.rim-slider-stack input[type="range"] {
+  width: 100%;
+  margin: 0;
+  accent-color: var(--ink);
+  cursor: pointer;
+}
+
+.rim-color-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.rim-color-chip {
+  height: 36px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid var(--rule);
+  background: color-mix(in srgb, var(--inset) 40%, transparent);
+  font-size: 13px;
+  cursor: pointer;
+}
+.rim-color-chip input[type="color"] {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.rim-presets {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+}
+.rim-preset-btn {
+  appearance: none;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px;
+  border-radius: 6px;
+  border: 1px solid var(--rule);
+  background: transparent;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
+}
+.rim-preset-btn:hover {
+  background: color-mix(in srgb, var(--rule) 40%, transparent);
+  border-color: var(--ink);
+}
+.rim-preset-swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.rim-live-swatches {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.rim-swatch-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--rule);
+  font-size: 12px;
+  color: var(--ink-2);
+}
+.rim-swatch-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
