@@ -1,8 +1,45 @@
-<img src="brand/logo-512.png" width="96" alt="" />
+<p align="center">
+  <img src="brand/logo-512.png" width="180" alt="Liner logo: a pale record above a glowing green lyric line" />
+</p>
 
-# Liner
+<h1 align="center">Liner</h1>
 
-Word-by-word synced lyrics and an ambient lock screen for Windows, rebuilt on Rust with Tauri.
+<p align="center">
+  <img src="https://img.shields.io/badge/rust-1.85%2B-1f9d55?labelColor=0d1117" alt="Rust 1.85+" />
+  <img src="https://img.shields.io/badge/tauri-2-1f9d55?labelColor=0d1117" alt="Tauri 2" />
+  <img src="https://img.shields.io/badge/windows-10%20%7C%2011-1f9d55?labelColor=0d1117" alt="Windows 10 and 11" />
+  <img src="https://img.shields.io/badge/lyric%20styles-27-1f9d55?labelColor=0d1117" alt="27 lyric styles" />
+  <a href="https://github.com/beamhackco/Liner/stargazers"><img src="https://img.shields.io/github/stars/beamhackco/Liner?style=flat&label=stars&color=1f9d55&labelColor=0d1117" alt="GitHub stars" /></a>
+</p>
+
+<p align="center">
+  Word-by-word synced lyrics and an ambient lock screen for Windows.
+</p>
+
+<p align="center">
+  <em>"No word sung early. No word sung late."</em><br />
+  The Liner Notes
+</p>
+
+<p align="center">
+  <b>Quick start:</b> <a href="#run">Run</a> · <b>Decisions:</b> <a href="DECISIONS.md">DECISIONS.md</a>
+</p>
+
+<p align="center">
+  A Rust (Tauri) rewrite of the original Electron Liner.
+</p>
+
+<p align="center">
+  <img src="brand/screenshot-main.png" width="760" alt="Liner's main window: the Flow style on the demo track, with the style list below" />
+</p>
+
+## What it does
+
+Liner reads what Spotify, Apple Music, TIDAL or a browser is playing, finds synced lyrics, and lights them up word by word in one of 27 styles: on its own stage, as a click-through overlay on your desktop, or as a full-screen lock screen with a clock (`Ctrl+Shift+L`).
+
+<p align="center">
+  <img src="brand/screenshot-lock-screen.png" width="760" alt="Liner's ambient lock screen: clock, now-playing cards and the Flow lyrics" />
+</p>
 
 The Rust side does everything Electron's main process and the .NET media helper used to do. It reads the player through Windows media controls, listens to the speakers for the rim light, fetches lyrics and runs the tray, the overlay windows, keep-awake and the shortcuts. The UI is the same React app with all 27 lyric styles, now in Liner green.
 
